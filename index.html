@@ -3,58 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClearBill — Medical Bill &amp; EOB Reconciliation</title>
+  <title>ClearBill | Bill and EOB Reconciliation</title>
   <style>
     :root {
-      --navy: #0f2b46;
-      --navy-light: #1a3f63;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
-      --blue-border: #bfdbfe;
-      --teal: #0f766e;
-      --teal-soft: #f0fdfa;
-      --teal-border: #99f6e4;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --red: #b91c1c;
-      --red-soft: #fef2f2;
-      --red-border: #fecaca;
-      --purple: #6d28d9;
-      --purple-soft: #f5f3ff;
-      --bg: #f4f7fa;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 43, 70, 0.06), 0 4px 12px rgba(15, 43, 70, 0.04);
-      --shadow-lg: 0 12px 32px rgba(15, 43, 70, 0.14);
+      --ink: #1b2430;
+      --ink-soft: #4b5563;
+      --muted: #6b7280;
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #d9e0e7;
+      --border-soft: #ebeef2;
+      --primary: #1d5fa7;
+      --primary-hover: #174c86;
+      --primary-soft: #eef5fc;
+      --primary-border: #bfd7f2;
+      --ok: #1b6b4c;
+      --ok-soft: #edf7f2;
+      --ok-border: #b6decb;
+      --warn: #9a5b13;
+      --warn-soft: #fdf6ec;
+      --warn-border: #f0d3a8;
+      --alert: #b4332a;
+      --alert-hover: #912720;
+      --alert-soft: #fdf1f0;
+      --alert-border: #f1c3bf;
+      --radius: 8px;
+      --shadow-sm: 0 1px 2px rgba(27, 36, 48, 0.05);
+      --shadow-md: 0 6px 20px rgba(27, 36, 48, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
     }
 
-    /* Top Header */
     .topbar {
-      background: var(--navy);
-      color: #fff;
-      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 8px rgba(15, 43, 70, 0.18);
     }
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,123 +65,88 @@
       align-items: center;
       gap: 10px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
       flex-shrink: 0;
     }
-    .brand-title {
-      font-size: 18px;
+    .brand-name {
+      font-size: 17px;
       font-weight: 700;
+      color: var(--ink);
       letter-spacing: -0.01em;
     }
-    .brand-sub {
+    .brand-tag {
       font-size: 12px;
-      color: #cbd5e1;
-      display: block;
+      color: var(--muted);
+      margin-left: 8px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .brand-tag { display: none; }
     }
 
-    /* Visit Switcher */
-    .visit-switcher {
+    .visit-tabs {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.1);
+      gap: 6px;
+      background: var(--bg);
       padding: 4px;
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       flex-wrap: wrap;
     }
-    .visit-btn {
+    .visit-tab {
       border: none;
       background: transparent;
-      color: #e2e8f0;
-      padding: 8px 14px;
-      border-radius: 7px;
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.18s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .visit-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    .visit-tab:hover {
+      background: rgba(29, 95, 167, 0.07);
+      color: var(--ink);
     }
-    .visit-btn.active {
-      background: #ffffff;
-      color: var(--navy);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    .visit-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .dot-green { background: #10b981; }
-    .dot-amber { background: #f59e0b; }
 
-    /* Main Container */
     .container {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 20px 24px 48px;
     }
 
-    /* Guided Tip Bar */
-    .tip-bar {
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      color: #1e3a8a;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .tip-bar strong { font-weight: 600; }
-    .tip-dismiss {
-      background: none;
-      border: none;
-      color: #3b82f6;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 12px;
-      white-space: nowrap;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .tip-dismiss:hover { background: rgba(37, 99, 235, 0.1); }
-
-    /* Visit Summary Header Card */
-    .visit-header {
-      background: var(--card);
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .visit-header {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
       gap: 20px;
       align-items: center;
+      margin-bottom: 18px;
     }
     @media (max-width: 900px) {
       .visit-header { grid-template-columns: 1fr; }
     }
-    .visit-meta-top {
+    .visit-title-row {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -190,301 +154,281 @@
       margin-bottom: 6px;
     }
     .visit-title {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
+      color: var(--ink);
     }
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .badge-ok { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
-    .badge-warn { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
-    .badge-split { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
-    .badge-muted { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-
-    .meta-strip {
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
+      gap: 6px 16px;
       font-size: 13px;
       color: var(--muted);
-      margin-top: 6px;
     }
-    .meta-strip span strong { color: var(--text); font-weight: 600; }
+    .meta-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
 
-    .balance-box {
-      background: #f8fafc;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+    .badge-alert { background: var(--alert-soft); color: var(--alert); border-color: var(--alert-border); }
+    .badge-info { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .badge-neutral { background: var(--surface-alt); color: var(--ink-soft); border-color: var(--border); }
+
+    .balance-panel {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 18px;
+      border-radius: var(--radius);
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .balance-box.has-mismatch {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
+    .balance-panel.has-issue {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
     }
-    .balance-label {
-      font-size: 12px;
+    .balance-kicker {
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--muted);
       font-weight: 700;
-    }
-    .balance-amount {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-    .balance-sub {
-      font-size: 12px;
       color: var(--muted);
+    }
+    .balance-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .balance-note {
+      font-size: 12.5px;
+      color: var(--ink-soft);
       margin-top: 2px;
     }
-    .balance-sub strong { color: var(--text); }
 
-    /* Primary & Secondary Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
-      padding: 9px 14px;
       cursor: pointer;
-      transition: all 0.15s ease;
       border: 1px solid transparent;
       white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .btn-primary {
-      background: var(--blue);
-      color: #fff;
-    }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-danger {
-      background: var(--red);
-      color: #fff;
-    }
-    .btn-danger:hover { background: #991b1b; }
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border-color: #cbd5e1;
-    }
-    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
-    .btn-xs {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 6px;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-alert { background: var(--alert); color: #fff; }
+    .btn-alert:hover { background: var(--alert-hover); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #b8c2cc; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-    /* Alert Banner for Visit 2 Mismatch */
-    .mismatch-banner {
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      border-left: 4px solid var(--red);
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
+    .alert-strip {
+      background: var(--alert-soft);
+      border: 1px solid var(--alert-border);
+      border-left: 4px solid var(--alert);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .mismatch-banner-text h3 {
+    .alert-strip h2 {
       font-size: 14px;
-      color: var(--red);
+      font-weight: 700;
+      color: var(--alert);
       margin-bottom: 2px;
     }
-    .mismatch-banner-text p {
+    .alert-strip p {
       font-size: 13px;
-      color: #7f1d1d;
+      color: #6b211c;
     }
 
-    /* Cost Story Section (Waterfall + Patient Share Breakdown) */
     .cost-grid {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
       margin-bottom: 22px;
     }
-    @media (max-width: 980px) {
+    @media (max-width: 960px) {
       .cost-grid { grid-template-columns: 1fr; }
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-    }
-    .card-header {
+    .card-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .card-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .card-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    /* Info Icon Button (Tap-to-Explain) */
     .info-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      border: 1.5px solid var(--blue);
-      background: var(--blue-soft);
-      color: var(--blue);
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       font-style: italic;
       font-family: Georgia, serif;
       cursor: pointer;
       vertical-align: middle;
       margin-left: 4px;
       flex-shrink: 0;
-      transition: all 0.15s ease;
     }
     .info-btn:hover, .info-btn:focus {
-      background: var(--blue);
+      background: var(--primary);
       color: #fff;
       outline: none;
-      transform: scale(1.08);
     }
 
-    /* Waterfall SVG Container */
     .waterfall-wrap {
       width: 100%;
       overflow-x: auto;
     }
-    .waterfall-equation {
+    .equation-bar {
       margin-top: 10px;
-      padding: 10px 14px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      color: var(--text);
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      font-variant-numeric: tabular-nums;
     }
-    .eq-chip {
-      font-weight: 700;
+    .eq-pill {
+      font-weight: 600;
       padding: 2px 7px;
-      border-radius: 5px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
     }
-    .eq-billed { background: #e2e8f0; color: var(--navy); }
-    .eq-disc { background: #f1f5f9; color: #475569; }
-    .eq-allow { background: #dbeafe; color: #1e40af; }
-    .eq-paid { background: #e0f2fe; color: #0369a1; }
-    .eq-owe { background: #ccfbf1; color: var(--teal); }
+    .eq-pill.eq-final {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
 
-    /* Patient Share Split Card (Addresses Iteration 1 confusion!) */
     .share-card {
-      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 42%);
-      border: 1.5px solid var(--teal-border);
+      border-color: var(--ok-border);
+      background: linear-gradient(180deg, #f5fbf8 0%, #ffffff 36%);
     }
-    .share-total-row {
+    .share-top {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 12px;
+      align-items: baseline;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
     }
-    .share-total-amt {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--teal);
+    .share-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ok);
+      font-variant-numeric: tabular-nums;
     }
-    .stacked-bar {
-      height: 22px;
-      border-radius: 8px;
+    .share-bar {
+      height: 20px;
+      border-radius: 6px;
       overflow: hidden;
       display: flex;
-      background: #e2e8f0;
-      margin-bottom: 14px;
+      background: var(--border-soft);
+      margin-bottom: 12px;
     }
-    .bar-ded {
-      background: #0f766e;
+    .share-seg-ded {
+      background: var(--ok);
       color: #fff;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: width 0.35s ease;
+      white-space: nowrap;
+      overflow: hidden;
     }
-    .bar-coins {
-      background: #2563eb;
+    .share-seg-coins {
+      background: var(--primary);
       color: #fff;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: width 0.35s ease;
+      white-space: nowrap;
+      overflow: hidden;
     }
-    .share-parts {
+    .share-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
-    .share-part-item {
+    .share-item {
       border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 9px;
-      padding: 11px 13px;
+      border-radius: 7px;
+      padding: 10px 12px;
+      background: var(--surface);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .share-part-item:hover, .share-part-item.active-filter {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    .share-item:hover, .share-item.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 95, 167, 0.12);
     }
-    .share-part-top {
+    .share-item-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 3px;
     }
-    .share-part-name {
+    .share-item-title {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -492,120 +436,111 @@
     .swatch {
       width: 10px;
       height: 10px;
-      border-radius: 3px;
+      border-radius: 2px;
       display: inline-block;
     }
-    .share-part-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
+    .share-item-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
-    .share-part-desc {
+    .share-item-desc {
       font-size: 12px;
       color: var(--muted);
     }
-    .not-discount-note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #475569;
-      background: #f8fafc;
-      border-radius: 7px;
+    .share-footnote {
+      margin-top: 11px;
       padding: 8px 10px;
-      border-left: 3px solid #94a3b8;
+      font-size: 12px;
+      color: var(--ink-soft);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--border);
+      border-radius: 4px;
     }
 
-    /* Side-by-Side Comparison Workspace */
-    .compare-controls {
+    .section-bar {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
     }
-    .compare-controls h2 {
-      font-size: 18px;
+    .section-bar h2 {
+      font-size: 17px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
     }
-    .toggle-label {
+    .sort-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--navy);
-      background: #fff;
+      color: var(--ink);
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 6px;
       cursor: pointer;
       user-select: none;
     }
-    .toggle-label input {
-      accent-color: var(--blue);
-      width: 15px;
-      height: 15px;
+    .sort-toggle input {
+      accent-color: var(--primary);
       cursor: pointer;
     }
 
     .compare-grid {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 18px;
+      gap: 16px;
       align-items: start;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    @media (max-width: 1060px) {
+    @media (max-width: 1040px) {
       .compare-grid { grid-template-columns: 1fr; }
     }
 
-    .doc-card {
-      background: var(--card);
+    .doc-box {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
-    .doc-banner {
-      padding: 13px 18px;
+    .doc-head {
+      padding: 12px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      background: var(--surface-alt);
     }
-    .doc-banner.bill-banner {
-      background: #fef2f2;
-      border-bottom: 2px solid #991b1b;
+    .doc-head.bill-head { border-bottom-color: #9e3a33; }
+    .doc-head.eob-head { border-bottom-color: var(--primary); }
+    .doc-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
-    .doc-banner.bill-banner .doc-title { color: #7f1d1d; }
-    .doc-banner.eob-banner {
-      background: #eff6ff;
-      border-bottom: 2px solid #1d4ed8;
-    }
-    .doc-banner.eob-banner .doc-title { color: #1e3a8a; }
-    .doc-title {
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .doc-sub {
+    .doc-meta {
       font-size: 12px;
       color: var(--muted);
     }
-    .not-a-bill-tag {
-      background: #1e3a8a;
-      color: #fff;
+    .not-bill-stamp {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 4px 9px;
-      border-radius: 5px;
       text-transform: uppercase;
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
     }
-    .doc-table-wrap {
-      overflow-x: auto;
-    }
+
+    .table-wrap { overflow-x: auto; }
     table.doc-table {
       width: 100%;
       border-collapse: collapse;
@@ -613,12 +548,12 @@
     }
     table.doc-table th {
       text-align: left;
-      padding: 10px 12px;
-      background: #f8fafc;
+      padding: 9px 11px;
+      background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
       font-size: 11.5px;
       font-weight: 700;
-      color: #475569;
+      color: var(--ink-soft);
       white-space: nowrap;
     }
     table.doc-table th.num, table.doc-table td.num {
@@ -626,455 +561,429 @@
       font-variant-numeric: tabular-nums;
     }
     table.doc-table td {
-      padding: 12px;
-      border-bottom: 1px solid #f1f5f9;
+      padding: 11px;
+      border-bottom: 1px solid var(--border-soft);
       vertical-align: top;
     }
     table.doc-table tbody tr {
       cursor: pointer;
-      transition: background 0.14s ease, box-shadow 0.14s ease;
+      transition: background 0.12s ease;
     }
     table.doc-table tbody tr:hover {
       background: #f8fafc;
     }
-    table.doc-table tbody tr.row-selected {
-      background: #eff6ff !important;
-      box-shadow: inset 4px 0 0 var(--blue);
+    table.doc-table tbody tr.is-selected {
+      background: var(--primary-soft) !important;
+      box-shadow: inset 3px 0 0 var(--primary);
     }
-    table.doc-table tbody tr.row-mismatch {
-      background: #fffbeb;
+    table.doc-table tbody tr.is-mismatch {
+      background: #fefaf3;
     }
-    table.doc-table tbody tr.row-mismatch.row-selected {
-      background: #fef2f2 !important;
-      box-shadow: inset 4px 0 0 var(--red);
+    table.doc-table tbody tr.is-mismatch.is-selected {
+      background: var(--alert-soft) !important;
+      box-shadow: inset 3px 0 0 var(--alert);
     }
-    table.doc-table tbody tr.row-cost-highlight {
-      background: #f0fdfa !important;
-      box-shadow: inset 4px 0 0 var(--teal);
+    table.doc-table tbody tr.is-cost-match {
+      background: var(--ok-soft) !important;
+      box-shadow: inset 3px 0 0 var(--ok);
     }
 
-    .service-name {
-      font-weight: 700;
-      color: var(--navy);
-      display: inline;
+    .line-title {
+      font-weight: 600;
+      color: var(--ink);
     }
-    .row-meta {
+    .line-sub {
       font-size: 11.5px;
       color: var(--muted);
       margin-top: 3px;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
-      flex-wrap: wrap;
-    }
-    .row-actions {
-      margin-top: 6px;
-      display: flex;
       align-items: center;
-      gap: 8px;
+    }
+    .line-links {
+      margin-top: 5px;
+      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .link-action {
+    .text-btn {
       background: none;
       border: none;
-      color: var(--blue);
+      padding: 0;
       font-size: 12px;
       font-weight: 600;
+      color: var(--primary);
       cursor: pointer;
-      padding: 0;
       text-decoration: underline;
       text-underline-offset: 2px;
     }
-    .link-action:hover { color: #1d4ed8; }
-    .link-action.danger { color: var(--red); }
+    .text-btn:hover { color: var(--primary-hover); }
+    .text-btn.alert { color: var(--alert); }
 
-    .doc-footer {
+    .doc-foot {
       padding: 12px 16px;
-      background: #f8fafc;
+      background: var(--surface-alt);
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       font-size: 13px;
+      font-variant-numeric: tabular-nums;
     }
-    .doc-summary-line {
+    .foot-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
-    .doc-summary-line.total {
-      border-top: 1px solid #cbd5e1;
+    .foot-row.foot-total {
+      border-top: 1px solid var(--border);
       padding-top: 7px;
       margin-top: 3px;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--navy);
+      font-weight: 700;
+      font-size: 13.5px;
     }
 
-    /* Selected Line Service Breakdown Panel */
-    .inspector-card {
-      background: var(--card);
-      border: 1.5px solid var(--blue-border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      box-shadow: var(--shadow);
+    .inspector {
+      border-color: var(--primary-border);
     }
     .inspector-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
     @media (max-width: 900px) {
       .inspector-grid { grid-template-columns: 1fr; }
     }
-    .match-bridge {
+    .link-strip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
       display: flex;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 14px;
+      gap: 8px;
+    }
+    .split-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 11px 14px;
       margin-bottom: 14px;
       font-size: 13px;
     }
-    .bridge-arrow {
-      font-weight: 800;
-      color: var(--blue);
+    .split-box h4 {
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 3px;
     }
-    .step-list {
+
+    .steps {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .step-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       padding: 7px 10px;
-      border-radius: 7px;
-      background: #f8fafc;
+      background: var(--surface-alt);
+      border-radius: 6px;
       font-size: 13px;
     }
-    .step-row.final-step {
-      background: var(--teal-soft);
-      border: 1px solid var(--teal-border);
-      font-weight: 700;
+    .step-row.step-ok {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      font-weight: 600;
     }
-    .step-row.mismatch-step {
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      font-weight: 700;
-      color: var(--red);
+    .step-row.step-alert {
+      background: var(--alert-soft);
+      border: 1px solid var(--alert-border);
+      font-weight: 600;
+      color: var(--alert);
     }
-    .step-note {
+    .step-hint {
       display: block;
       font-size: 11.5px;
       color: var(--muted);
       font-weight: 400;
     }
-    .step-val {
+    .step-num {
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       margin-left: 12px;
     }
 
-    .split-callout {
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      border-left: 4px solid var(--blue);
-      border-radius: 9px;
-      padding: 13px 15px;
-      margin-bottom: 14px;
-      font-size: 13px;
-    }
-    .split-callout h4 {
-      font-size: 13.5px;
-      color: #1e40af;
-      margin-bottom: 4px;
-    }
-
-    .who-pays-bar {
-      margin-top: 14px;
+    .side-panel {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fff;
+      border-radius: 7px;
+      padding: 13px 14px;
+      background: var(--surface);
+      margin-bottom: 12px;
     }
-    .who-pays-labels {
+    .side-panel:last-child { margin-bottom: 0; }
+    .side-panel h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .split-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
     }
-    .who-pays-track {
-      height: 14px;
+    .split-track {
+      height: 12px;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
-      background: #e2e8f0;
+      background: var(--border-soft);
     }
 
-    /* Popover for Tap-to-Explain */
     .popover {
       position: fixed;
       z-index: 100;
-      width: 310px;
+      width: 300px;
       max-width: calc(100vw - 24px);
-      background: #ffffff;
-      border: 1.5px solid var(--blue);
-      border-radius: 11px;
-      box-shadow: var(--shadow-lg);
-      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      padding: 13px 15px;
       display: none;
     }
-    .popover.open { display: block; animation: popIn 0.14s ease-out; }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .popover.open { display: block; }
     .popover-head {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
       margin-bottom: 6px;
     }
-    .popover-term {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--navy);
+    .popover-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
     .popover-close {
-      background: #f1f5f9;
       border: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
       cursor: pointer;
       font-weight: 700;
-      color: #475569;
     }
-    .popover-close:hover { background: #e2e8f0; }
-    .popover-body {
-      font-size: 13px;
-      color: var(--text);
+    .popover-close:hover { background: var(--border); }
+    .popover-text {
+      font-size: 12.5px;
+      color: var(--ink-soft);
       margin-bottom: 8px;
     }
-    .popover-example {
+    .popover-context {
       font-size: 12px;
-      color: #1e3a8a;
-      background: var(--blue-soft);
-      border-radius: 7px;
-      padding: 8px 10px;
+      color: var(--ink);
+      background: var(--primary-soft);
+      border-radius: 5px;
+      padding: 7px 9px;
     }
 
-    /* Slide-Over Error Triage Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(27, 36, 48, 0.42);
       z-index: 80;
       display: none;
       justify-content: flex-end;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: 520px;
+      width: 490px;
       max-width: 100vw;
       height: 100%;
-      background: #fff;
-      box-shadow: -8px 0 32px rgba(15, 23, 42, 0.2);
+      background: var(--surface);
+      box-shadow: -6px 0 24px rgba(27, 36, 48, 0.18);
       display: flex;
       flex-direction: column;
-      animation: slideIn 0.2s ease-out;
     }
-    @keyframes slideIn {
-      from { transform: translateX(30px); opacity: 0.7; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    .drawer-header {
-      padding: 18px 22px;
-      background: var(--navy);
-      color: #fff;
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
     }
-    .drawer-header h2 { font-size: 17px; font-weight: 700; }
-    .drawer-header p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .drawer-head h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .drawer-head p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .drawer-close {
-      background: rgba(255,255,255,0.14);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 17px;
       cursor: pointer;
     }
-    .drawer-close:hover { background: rgba(255,255,255,0.24); }
+    .drawer-close:hover { background: var(--border-soft); }
     .drawer-body {
-      padding: 20px 22px 28px;
+      padding: 18px 20px 28px;
       overflow-y: auto;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .triage-section {
+    .triage-block {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      background: #fff;
+      border-radius: 7px;
+      padding: 13px 15px;
     }
-    .triage-section h3 {
-      font-size: 13px;
+    .triage-block h3 {
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .evidence-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .evidence-box {
-      background: #f8fafc;
+    .evidence-card {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: 6px;
+      padding: 9px 11px;
     }
-    .evidence-box.highlight-red {
-      background: var(--red-soft);
-      border-color: var(--red-border);
-    }
-    .evidence-box.highlight-green {
-      background: var(--teal-soft);
-      border-color: var(--teal-border);
-    }
-    .evidence-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .evidence-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
-    .evidence-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .evidence-card.ev-alert { background: var(--alert-soft); border-color: var(--alert-border); }
+    .evidence-card.ev-ok { background: var(--ok-soft); border-color: var(--ok-border); }
+    .ev-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .ev-val { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .ev-sub { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
 
-    .check-question {
-      padding: 10px 0;
-      border-bottom: 1px solid #f1f5f9;
+    .check-row {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-soft);
     }
-    .check-question:last-child { border-bottom: none; padding-bottom: 0; }
-    .check-question p {
+    .check-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-row p {
       font-size: 13px;
       font-weight: 600;
-      color: var(--navy);
+      color: var(--ink);
       margin-bottom: 7px;
     }
-    .radio-group {
+    .radio-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
-    .radio-pill {
+    .radio-opt {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
       cursor: pointer;
-      background: #fff;
+      background: var(--surface);
     }
-    .radio-pill.selected {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: #1e40af;
+    .radio-opt.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
-    .radio-pill input { accent-color: var(--blue); cursor: pointer; }
+    .radio-opt input { accent-color: var(--primary); cursor: pointer; }
 
-    .verdict-card {
-      border-radius: 10px;
-      padding: 15px 16px;
-      border: 1.5px solid var(--border);
+    .verdict {
+      border-radius: 7px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
     }
-    .verdict-card.verdict-error {
-      background: var(--red-soft);
-      border-color: var(--red-border);
+    .verdict.v-alert { background: var(--alert-soft); border-color: var(--alert-border); }
+    .verdict.v-info { background: var(--primary-soft); border-color: var(--primary-border); }
+    .verdict.v-ok { background: var(--ok-soft); border-color: var(--ok-border); }
+    .verdict.v-warn { background: var(--warn-soft); border-color: var(--warn-border); }
+    .verdict-head {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
-    .verdict-card.verdict-split {
-      background: var(--blue-soft);
-      border-color: var(--blue-border);
-    }
-    .verdict-card.verdict-ok {
-      background: var(--teal-soft);
-      border-color: var(--teal-border);
-    }
-    .verdict-card.verdict-uncertain {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-    }
-    .verdict-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .verdict-copy {
+    .verdict-text {
       font-size: 13px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
-    .uncertainty-note {
+    .limit-note {
       font-size: 12px;
       background: rgba(255, 255, 255, 0.78);
-      border-radius: 7px;
-      padding: 9px 11px;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      color: #334155;
+      border: 1px solid rgba(27, 36, 48, 0.08);
+      border-radius: 5px;
+      padding: 8px 10px;
+      color: var(--ink-soft);
     }
-    .uncertainty-note strong { color: var(--navy); }
 
-    .next-steps-box {
-      background: #f8fafc;
+    .next-box {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 7px;
+      padding: 13px 15px;
       font-size: 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .next-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
     }
     .next-row:last-of-type { border-bottom: none; padding-bottom: 0; }
-    .next-key { color: var(--muted); font-weight: 600; flex-shrink: 0; }
-    .next-val { color: var(--navy); font-weight: 700; text-align: right; }
+    .next-k { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .next-v { color: var(--ink); font-weight: 600; text-align: right; }
 
-    /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--navy);
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
       color: #fff;
-      padding: 10px 18px;
-      border-radius: 9px;
+      padding: 9px 16px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
       z-index: 120;
     }
     .toast.show {
@@ -1082,36 +991,36 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    footer.app-footer {
+    footer.page-foot {
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 32px;
-      padding-top: 16px;
+      margin-top: 28px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">CB</div>
-        <div>
-          <div class="brand-title">ClearBill</div>
-          <span class="brand-sub">Medical Bill &amp; EOB Reconciliation Prototype</span>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2.2" y="1.5" width="11.6" height="13" rx="1.8" stroke="white" stroke-width="1.5"/>
+            <path d="M5 6.2h6M5 9.2h3.5M10 10.5l1.2 1.2 2.2-2.4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
+        <span class="brand-name">ClearBill</span>
+        <span class="brand-tag">Bill &amp; EOB Reconciliation</span>
       </div>
 
-      <nav class="visit-switcher" aria-label="Sample Visit Switcher">
-        <button class="visit-btn active" id="btnVisit1" onclick="switchVisit('visit1')">
-          <span class="pill-dot dot-green"></span>
-          Visit 1: Summit Ridge (Clean Match)
+      <nav class="visit-tabs" aria-label="Sample visits">
+        <button class="visit-tab active" id="tabVisit1" onclick="switchVisit('visit1')">
+          Visit 1: Summit Ridge (Matched)
         </button>
-        <button class="visit-btn" id="btnVisit2" onclick="switchVisit('visit2')">
-          <span class="pill-dot dot-amber"></span>
+        <button class="visit-tab" id="tabVisit2" onclick="switchVisit('visit2')">
           Visit 2: Outpatient Surgery (Mismatch &amp; Split)
         </button>
       </nav>
@@ -1119,263 +1028,162 @@
   </header>
 
   <main class="container">
-    <!-- Helpful Evaluator Tip Bar -->
-    <div class="tip-bar" id="tipBar">
-      <div>
-        <strong>Interactive Prototype Guide:</strong>
-        Click any <span class="info-btn" style="pointer-events:none; margin:0 2px;">i</span> icon for plain-language definitions, click any service row to highlight its matching line and step-by-step math, or switch to <strong>Visit 2</strong> to test <strong>Legitimate Split</strong> notes and <strong>Guided Error Triage</strong>.
-      </div>
-      <button class="tip-dismiss" onclick="document.getElementById('tipBar').style.display='none'">Hide tip</button>
-    </div>
+    <section class="card visit-header" id="visitHeader"></section>
+    <div id="alertStripWrap"></div>
 
-    <!-- Visit Summary Header -->
-    <section class="visit-header" id="visitHeader"></section>
-
-    <!-- Optional Mismatch Alert Banner (Visit 2) -->
-    <div id="mismatchBannerWrap"></div>
-
-    <!-- Cost Story: Waterfall Chart + Patient Share Split -->
     <section class="cost-grid">
       <div class="card">
-        <div class="card-header">
+        <div class="card-head">
           <div>
             <div class="card-title">
-              How Your Bill Became What You Owe
-              <button class="info-btn" onclick="openPopover(event, 'waterfall')" aria-label="Explain cost waterfall">i</button>
+              How your balance was calculated
+              <button class="info-btn" onclick="openPopover(event, 'waterfall')" aria-label="Explain cost chart">i</button>
             </div>
-            <div class="card-sub" id="waterfallSubtitle">Step-by-step progression from original charges to your verified share.</div>
+            <div class="card-sub" id="waterfallSub"></div>
           </div>
-          <span class="status-badge badge-muted" id="waterfallClaimTag">Claim #NS-CL-583104</span>
+          <span class="badge badge-neutral" id="claimBadge"></span>
         </div>
-        <div class="waterfall-wrap" id="waterfallChart"></div>
-        <div class="waterfall-equation" id="waterfallEq"></div>
+        <div class="waterfall-wrap" id="waterfallSvg"></div>
+        <div class="equation-bar" id="equationBar"></div>
       </div>
 
       <div class="card share-card">
-        <div class="card-header" style="margin-bottom: 8px;">
+        <div class="card-head" style="margin-bottom: 8px;">
           <div>
-            <div class="card-title" id="shareCardTitle">What Makes Up Your Share?</div>
-            <div class="card-sub">Click Deductible or Coinsurance to highlight contributing EOB lines below.</div>
+            <div class="card-title" id="shareTitle"></div>
+            <div class="card-sub">Select Deductible or Coinsurance to highlight those lines on the EOB below.</div>
           </div>
         </div>
-        <div id="patientShareBox"></div>
+        <div id="shareBody"></div>
       </div>
     </section>
 
-    <!-- Side-by-Side Comparison Controls -->
-    <div class="compare-controls">
+    <div class="section-bar">
       <div>
-        <h2>Aligned Bill vs. Insurance EOB</h2>
-        <div class="card-sub">Select any service on either document to link matching rows and inspect line-item insurance math.</div>
+        <h2>Provider Bill vs. Insurance EOB</h2>
+        <div class="card-sub">Click any service row to highlight its match across both documents, or click (i) for a plain-language definition.</div>
       </div>
-      <label class="toggle-label">
-        <input type="checkbox" id="alignOrderToggle" onchange="renderComparison()" />
-        Auto-sort EOB rows to match Provider Bill order
+      <label class="sort-toggle">
+        <input type="checkbox" id="sortToggle" onchange="renderTables()" />
+        Match EOB row order to bill
       </label>
     </div>
 
-    <!-- Side-by-Side Provider Bill & Insurer EOB -->
     <section class="compare-grid">
-      <!-- Provider Bill -->
-      <div class="doc-card">
-        <div class="doc-banner bill-banner">
+      <div class="doc-box">
+        <div class="doc-head bill-head">
           <div>
-            <div class="doc-title" id="billOrgName">Provider Statement (Bill)</div>
-            <div class="doc-sub" id="billDocMeta">Account #SR-771604 • Statement Date: 10/20/2026</div>
+            <div class="doc-name" id="billTitle"></div>
+            <div class="doc-meta" id="billMeta"></div>
           </div>
-          <span class="status-badge badge-muted" id="billDueTag">Due 11/19/2026</span>
+          <span class="badge badge-neutral" id="billDue"></span>
         </div>
-        <div class="doc-table-wrap">
+        <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
-                <th>Service Description</th>
-                <th class="num">Billed <button class="info-btn" onclick="openPopover(event, 'billed')">i</button></th>
-                <th class="num" id="billCol3Header">Status</th>
+                <th>Service</th>
+                <th class="num">Billed <button class="info-btn" onclick="openPopover(event, 'billed')" aria-label="Explain billed amount">i</button></th>
+                <th class="num" id="billStatusCol">Status</th>
               </tr>
             </thead>
-            <tbody id="billTableBody"></tbody>
+            <tbody id="billRows"></tbody>
           </table>
         </div>
-        <div class="doc-footer" id="billFooter"></div>
+        <div class="doc-foot" id="billFoot"></div>
       </div>
 
-      <!-- Insurer EOB -->
-      <div class="doc-card">
-        <div class="doc-banner eob-banner">
+      <div class="doc-box">
+        <div class="doc-head eob-head">
           <div>
-            <div class="doc-title" id="eobOrgName">Northstar Health Plan — Explanation of Benefits (EOB)</div>
-            <div class="doc-sub" id="eobDocMeta">Claim #NS-CL-583104 • Processed: 10/16/2026</div>
+            <div class="doc-name" id="eobTitle"></div>
+            <div class="doc-meta" id="eobMeta"></div>
           </div>
-          <span class="not-a-bill-tag">This Is Not a Bill</span>
+          <span class="not-bill-stamp">This is not a bill</span>
         </div>
-        <div class="doc-table-wrap">
+        <div class="table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
                 <th>EOB Service &amp; Code</th>
                 <th class="num">Submitted</th>
-                <th class="num">Allowed <button class="info-btn" onclick="openPopover(event, 'allowed')">i</button></th>
-                <th class="num">Plan Paid <button class="info-btn" onclick="openPopover(event, 'planPaid')">i</button></th>
-                <th class="num">Deductible <button class="info-btn" onclick="openPopover(event, 'deductible')">i</button></th>
-                <th class="num">Coins. <button class="info-btn" onclick="openPopover(event, 'coinsurance')">i</button></th>
-                <th class="num">Your Share <button class="info-btn" onclick="openPopover(event, 'memberResp')">i</button></th>
+                <th class="num">Allowed <button class="info-btn" onclick="openPopover(event, 'allowed')" aria-label="Explain plan allowed">i</button></th>
+                <th class="num">Plan Paid <button class="info-btn" onclick="openPopover(event, 'planPaid')" aria-label="Explain plan paid">i</button></th>
+                <th class="num">Deductible <button class="info-btn" onclick="openPopover(event, 'deductible')" aria-label="Explain deductible">i</button></th>
+                <th class="num">Coins. <button class="info-btn" onclick="openPopover(event, 'coinsurance')" aria-label="Explain coinsurance">i</button></th>
+                <th class="num">Your Share <button class="info-btn" onclick="openPopover(event, 'memberResp')" aria-label="Explain member responsibility">i</button></th>
               </tr>
             </thead>
-            <tbody id="eobTableBody"></tbody>
+            <tbody id="eobRows"></tbody>
           </table>
         </div>
-        <div class="doc-footer" id="eobFooter"></div>
+        <div class="doc-foot" id="eobFoot"></div>
       </div>
     </section>
 
-    <!-- Selected Service Inspector (Prototype C Breakdown + Direct Link to Triage) -->
-    <section class="inspector-card" id="serviceInspector"></section>
+    <section class="card inspector" id="serviceInspector"></section>
 
-    <footer class="app-footer">
-      ClearBill High-Fidelity Interactive Prototype • CS 6750 Human-Computer Interaction (Team: The Mehr the Merrier) • All patient, provider, and claim data shown are fictional research samples.
+    <footer class="page-foot">
+      ClearBill prototype for CS 6750 evaluation (Team: The Mehr the Merrier). Sample patient, provider, and claim figures are fictional.
     </footer>
   </main>
 
-  <!-- Tap-to-Explain Popover -->
   <div class="popover" id="termPopover" role="dialog" aria-modal="false">
     <div class="popover-head">
-      <div class="popover-term" id="popTerm"></div>
-      <button class="popover-close" onclick="closePopover()" aria-label="Close explanation">&times;</button>
+      <div class="popover-title" id="popTitle"></div>
+      <button class="popover-close" onclick="closePopover()" aria-label="Close">&times;</button>
     </div>
-    <div class="popover-body" id="popBody"></div>
-    <div class="popover-example" id="popExample"></div>
+    <div class="popover-text" id="popText"></div>
+    <div class="popover-context" id="popContext"></div>
   </div>
 
-  <!-- Guided Error Triage Slide-Over Drawer -->
-  <div class="drawer-backdrop" id="triageBackdrop" onclick="handleBackdropClick(event)">
-    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <div class="drawer-header">
+  <div class="drawer-backdrop" id="triageBackdrop" onclick="handleBackdrop(event)">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+      <div class="drawer-head">
         <div>
-          <h2 id="drawerTitle">Guided Error Triage</h2>
-          <p id="drawerSubtitle">Verify document evidence before paying or disputing</p>
+          <h2 id="drawerHeading">Check Charge &amp; Next Steps</h2>
+          <p id="drawerSub"></p>
         </div>
-        <button class="drawer-close" onclick="closeTriage()" aria-label="Close error triage">&times;</button>
+        <button class="drawer-close" onclick="closeTriage()" aria-label="Close panel">&times;</button>
       </div>
-      <div class="drawer-body" id="triageBody"></div>
+      <div class="drawer-body" id="triageContent"></div>
     </aside>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // Plain-language glossary (Tap-to-Explain from Prototype C)
-    const GLOSSARY = {
-      billed: {
-        term: "Amount Submitted (Billed Amount)",
-        body: "The provider's initial list price before your health plan's negotiated discount is applied. In-network patients almost never pay this full amount.",
-        example: "Think of this like the sticker price before your insurance network rate kicks in."
-      },
-      adjustment: {
-        term: "Network Discount / Contractual Adjustment",
-        body: "The amount written off because your provider is in-network with your health plan. Bills often call this 'Insurance contractual adjustment' while EOBs call it 'Network discount' — they mean the exact same reduction, and you do not owe it.",
-        example: "On Summit Ridge's bill, $920 billed drops by $520 immediately, leaving $400 allowed."
-      },
-      allowed: {
-        term: "Plan-Allowed Amount",
-        body: "The maximum discounted rate your insurance plan agrees to recognize for an in-network service. Your deductible, coinsurance, and insurer payment are all calculated from this number — not the original billed amount.",
-        example: "Formula: Amount Submitted − Network Discount = Plan-Allowed Amount."
-      },
-      planPaid: {
-        term: "Plan Paid (Insurance Payment)",
-        body: "The dollar amount your health insurance company paid directly to the medical provider after applying your deductible and coinsurance.",
-        example: "Subtract Plan Paid from Plan Allowed to confirm your exact patient share."
-      },
-      deductible: {
-        term: "Deductible Applied",
-        body: "The fixed amount you must pay out of pocket each year before your insurance begins splitting costs with you. Once your annual deductible is met, future covered services only charge copays or coinsurance.",
-        example: "On Visit 1, $100 applied to the ECG finished the remaining annual deductible."
-      },
-      coinsurance: {
-        term: "Coinsurance (20%)",
-        body: "Your percentage share of the plan-allowed amount after your deductible is met. Under this plan, insurance pays 80% and you pay 20%.",
-        example: "For the $150 allowed office visit (after deductible), 20% coinsurance = $30."
-      },
-      memberResp: {
-        term: "Member Responsibility (What You Owe)",
-        body: "The maximum total the in-network provider can legally ask you to pay for this claim. It equals your Deductible Applied plus your Coinsurance.",
-        example: "Always verify that your Provider Bill matches this EOB figure before paying."
-      },
-      waterfall: {
-        term: "Reading the Cost Progression Chart",
-        body: "Read left to right: start with the original billed charges, subtract your in-network discount to get the plan-allowed amount, then subtract what insurance paid. The final green bar is what you owe, broken down into Deductible + Coinsurance on the right.",
-        example: "The gray discount bar is NOT what you pay — it is written off automatically."
-      },
-      cpt99214: {
-        term: "Office/Outpatient Visit (CPT 99214)",
-        body: "A standard 30–39 minute follow-up appointment with a doctor for an established patient to evaluate an ongoing or moderate health concern.",
-        example: "Appears as 'Established patient visit' on the provider bill."
-      },
-      cpt80053: {
-        term: "Comprehensive Metabolic Panel (CPT 80053)",
-        body: "A routine blood test measuring 14 substances (like glucose, electrolytes, kidney, and liver markers) to check overall organ health.",
-        example: "Provider bills often say 'Comprehensive metabolic panel'; EOBs often say 'Comprehensive chemistry panel'."
-      },
-      cpt93000: {
-        term: "Electrocardiogram / ECG (CPT 93000)",
-        body: "A quick, painless heart test using sticky chest sensors to record electrical activity, including the doctor's written interpretation.",
-        example: "Shortened to 'ECG tracing' on the provider bill, but listed first on the EOB."
-      },
-      cpt36415: {
-        term: "Venous Blood Specimen Collection (CPT 36415)",
-        body: "The basic lab fee for drawing blood from a vein in your arm so samples can be tested.",
-        example: "Appears as 'Blood draw / specimen collection' on the provider bill."
-      },
-      cpt29881: {
-        term: "Outpatient Surgery Facility Fee (CPT 29881-SG)",
-        body: "Covers the hospital's operating room, nursing staff, surgical instruments, and recovery space for an outpatient knee arthroscopy.",
-        example: "The '-SG' modifier marks this as the facility fee rather than the surgeon's fee."
-      },
-      rev0370: {
-        term: "Hospital Anesthesia Supplies (Rev Code 0370)",
-        body: "Covers the hospital-owned anesthesia machine, breathing equipment, medications, and monitoring supplies used in the operating room. It does NOT cover the anesthesiologist doctor's fee.",
-        example: "Legitimate split: hospitals bill equipment (Rev 0370) while the anesthesia group bills the doctor (CPT 01400)."
-      },
-      cpt01400: {
-        term: "Anesthesia Physician Services (CPT 01400)",
-        body: "Covers the anesthesiologist doctor's medical supervision and administration of anesthesia during your knee procedure. Often billed by a separate physician group.",
-        example: "This is the line where the provider bill ($450) conflicts with your EOB ($180)."
-      }
-    };
-
-    // Visit Datasets
     const VISITS = {
       visit1: {
         id: "visit1",
-        title: "Routine Office Visit — Summit Ridge Family Practice",
+        title: "Summit Ridge Family Practice (Office Visit)",
         dateOfService: "10/02/2026",
         patient: "Jordan Taylor",
         insurer: "Northstar Health Plan",
-        memberId: "NS-204933",
+        planName: "Gold PPO (20% coinsurance)",
+        coinsurancePct: 20,
         providerAccount: "SR-771604",
         claimNumber: "NS-CL-583104",
         statementDate: "10/20/2026",
         processedDate: "10/16/2026",
         dueDate: "11/19/2026",
-        providerPhone: "608-555-0146",
-        insurerPhone: "1-800-555-0188",
         statusKind: "ok",
-        statusText: "Verified Match — Ready to Pay",
+        statusLabel: "Matched: Ready to pay",
+        hasMismatch: false,
+        defaultLineId: "v1_ecg",
         totals: {
           billed: 920,
           discount: 520,
           allowed: 400,
           planPaid: 240,
+          planPaidPosted: 240,
           deductible: 100,
           coinsurance: 60,
           eobOwed: 160,
           billOwed: 160
         },
-        deductibleNote: "Applied to ECG tracing; finishes your remaining annual deductible.",
-        coinsuranceNote: "20% of remaining allowed amounts ($30 + $16 + $10 + $4).",
-        hasMismatch: false,
-        defaultSelectedId: "v1_ecg",
+        deductibleNote: "Applied to the ECG line, which finishes the remaining annual deductible.",
+        coinsuranceNote: "20% of the allowed amount after deductible ($30 + $16 + $10 + $4).",
         lines: [
           {
             id: "v1_visit",
@@ -1395,7 +1203,7 @@
             eobShare: 30,
             billShare: 30,
             status: "matched",
-            statusLabel: "Matched",
+            statusText: "Matched",
             triageType: "clean",
             contactOffice: "Summit Ridge Family Practice Billing",
             contactPhone: "608-555-0146",
@@ -1419,7 +1227,7 @@
             eobShare: 16,
             billShare: 16,
             status: "matched",
-            statusLabel: "Matched",
+            statusText: "Matched",
             triageType: "clean",
             contactOffice: "Summit Ridge Family Practice Billing",
             contactPhone: "608-555-0146",
@@ -1443,7 +1251,7 @@
             eobShare: 110,
             billShare: 110,
             status: "matched",
-            statusLabel: "Matched",
+            statusText: "Matched",
             triageType: "clean",
             contactOffice: "Summit Ridge Family Practice Billing",
             contactPhone: "608-555-0146",
@@ -1467,7 +1275,7 @@
             eobShare: 4,
             billShare: 4,
             status: "matched",
-            statusLabel: "Matched",
+            statusText: "Matched",
             triageType: "clean",
             contactOffice: "Summit Ridge Family Practice Billing",
             contactPhone: "608-555-0146",
@@ -1478,34 +1286,34 @@
 
       visit2: {
         id: "visit2",
-        title: "Outpatient Knee Surgery — Midtown General Hospital",
+        title: "Midtown General Hospital (Outpatient Knee Surgery)",
         dateOfService: "08/14/2026",
         patient: "Jordan Taylor",
         insurer: "Northstar Health Plan",
-        memberId: "NS-204933",
+        planName: "Bronze Plan (40% coinsurance)",
+        coinsurancePct: 40,
         providerAccount: "MG-884210 / MA-4410",
         claimNumber: "NS-CL-482109",
         statementDate: "09/05/2026",
         processedDate: "08/29/2026",
         dueDate: "10/05/2026",
-        providerPhone: "901-555-0194",
-        insurerPhone: "1-800-555-0188",
-        statusKind: "warn",
-        statusText: "Action Needed — 1 Billing Mismatch (+$270)",
+        statusKind: "alert",
+        statusLabel: "Mismatch on 1 line (+$270)",
+        hasMismatch: true,
+        defaultLineId: "v2_anes_doc",
         totals: {
           billed: 2600,
-          discount: 1400,
-          allowed: 1200,
+          discount: 1300,
+          allowed: 1300,
           planPaid: 720,
+          planPaidPosted: 450,
           deductible: 100,
-          coinsurance: 380,
-          eobOwed: 480,
-          billOwed: 750
+          coinsurance: 480,
+          eobOwed: 580,
+          billOwed: 850
         },
-        deductibleNote: "Applied to the hospital facility fee; meets annual deductible.",
-        coinsuranceNote: "Your plan share across facility ($100), supplies ($100), and anesthesia MD ($180).",
-        hasMismatch: true,
-        defaultSelectedId: "v2_anes_doc",
+        deductibleNote: "Applied to the hospital facility fee, which finishes the remaining annual deductible.",
+        coinsuranceNote: "40% of the allowed amounts after deductible ($200 + $100 + $180).",
         lines: [
           {
             id: "v2_hosp",
@@ -1517,15 +1325,15 @@
             glossaryKey: "cpt29881",
             biller: "Midtown General Hospital",
             billed: 1200,
-            discount: 700,
-            allowed: 500,
+            discount: 600,
+            allowed: 600,
             planPaid: 300,
             deductible: 100,
-            coinsurance: 100,
-            eobShare: 200,
-            billShare: 200,
+            coinsurance: 200,
+            eobShare: 300,
+            billShare: 300,
             status: "matched",
-            statusLabel: "Ready to Pay",
+            statusText: "Matched",
             triageType: "clean",
             contactOffice: "Midtown General Hospital Billing",
             contactPhone: "901-555-0120",
@@ -1535,8 +1343,8 @@
             id: "v2_anes_fac",
             billOrder: 2,
             eobOrder: 3,
-            billDesc: "Anesthesia services — hospital supplies",
-            eobDesc: "Anesthesia facility supplies, monitoring & recovery room",
+            billDesc: "Anesthesia services (hospital supplies)",
+            eobDesc: "Anesthesia facility supplies, monitoring, and recovery",
             code: "Rev Code 0370",
             glossaryKey: "rev0370",
             biller: "Midtown General Hospital",
@@ -1549,8 +1357,8 @@
             eobShare: 100,
             billShare: 100,
             status: "split",
-            statusLabel: "Legitimate Split",
-            splitNote: "Why are there two anesthesia lines? Midtown General bills for the operating room anesthesia machine, medications, and monitoring supplies (Rev Code 0370), while Midtown Anesthesia Associates bills separately for the anesthesiologist doctor (CPT 01400). This split is standard in U.S. surgery billing and is NOT a duplicate charge.",
+            statusText: "Split charge",
+            splitNote: "Midtown General bills for the operating room anesthesia equipment, medications, and monitoring supplies (Rev Code 0370), while Midtown Anesthesia Associates bills separately for the anesthesiologist (CPT 01400). Seeing both lines on the same date is standard facility/physician split billing rather than a duplicate charge.",
             triageType: "split",
             contactOffice: "Midtown General Hospital Billing",
             contactPhone: "901-555-0120",
@@ -1574,10 +1382,10 @@
             eobShare: 180,
             billShare: 450,
             status: "mismatch",
-            statusLabel: "Mismatch: +$270",
+            statusText: "Mismatch (+$270)",
             triageType: "mismatch",
-            contactOffice: "Midtown Anesthesia Associates Billing Office",
-            contactNote: "Contact the anesthesia group directly — not Midtown General Hospital.",
+            contactOffice: "Midtown Anesthesia Associates Billing",
+            contactNote: "Call the anesthesia group directly instead of Midtown General Hospital.",
             contactPhone: "901-555-0194",
             appealWindow: "60 days from statement date (by Nov 4, 2026)"
           }
@@ -1585,12 +1393,98 @@
       }
     };
 
-    // App State
+    function getGlossary(key) {
+      const v = VISITS[currentVisitId];
+      const t = v.totals;
+      const pct = v.coinsurancePct;
+      const insurerPct = 100 - pct;
+
+      const items = {
+        billed: {
+          title: "Billed Amount (Amount Submitted)",
+          text: "The provider's standard charge before your health plan's contracted network discount is applied. In-network patients rarely pay this figure.",
+          context: `For this visit, total billed charges were ${fmt(t.billed)} before the ${fmt(t.discount)} network discount.`
+        },
+        adjustment: {
+          title: "Contractual Adjustment / Network Discount",
+          text: "The portion written off because the provider is in-network with your plan. Provider bills usually call this an insurance contractual adjustment, while EOBs call it a network discount. You do not owe this amount.",
+          context: `On this claim, ${fmt(t.discount)} was written off, bringing ${fmt(t.billed)} down to ${fmt(t.allowed)}.`
+        },
+        allowed: {
+          title: "Plan-Allowed Amount",
+          text: "The negotiated in-network rate your insurer recognizes for each service. Both your share and the insurer's payment are calculated from this amount.",
+          context: `${fmtWhole(t.billed)} billed minus ${fmtWhole(t.discount)} network discount equals ${fmtWhole(t.allowed)} allowed.`
+        },
+        planPaid: {
+          title: "Plan Paid (Insurance Payment)",
+          text: "The amount your insurance plan paid directly to the medical provider after subtracting your deductible and coinsurance.",
+          context: `Northstar Health Plan paid ${fmt(t.planPaid)} of the ${fmt(t.allowed)} allowed amount on this claim.`
+        },
+        deductible: {
+          title: "Deductible Applied",
+          text: "The fixed dollar amount you pay out of pocket each year before your plan starts splitting costs through coinsurance.",
+          context: v.deductibleNote
+        },
+        coinsurance: {
+          title: `Coinsurance (${pct}%)`,
+          text: `Your percentage share of the plan-allowed amount once your deductible is met. Under this visit's ${v.planName}, insurance pays ${insurerPct}% and you pay ${pct}%.`,
+          context: v.coinsuranceNote
+        },
+        memberResp: {
+          title: "Member Responsibility (Your Share)",
+          text: "The total amount the in-network provider can charge you for the processed claim. It equals your Deductible Applied plus your Coinsurance.",
+          context: `On this claim: ${fmtWhole(t.deductible)} deductible + ${fmtWhole(t.coinsurance)} coinsurance = ${fmtWhole(t.eobOwed)}.`
+        },
+        waterfall: {
+          title: "Reading the Cost Chart",
+          text: "Move left to right: start with total billed charges, subtract the in-network discount to get the plan-allowed rate, then subtract what insurance paid. The final green bar is what you owe.",
+          context: "The gray discount bar is written off by contract and is not part of what you owe."
+        },
+        cpt99214: {
+          title: "Office/Outpatient Visit (CPT 99214)",
+          text: "A standard 30 to 39 minute follow-up visit with a doctor for an established patient.",
+          context: "Listed as 'Established patient visit' on the provider bill."
+        },
+        cpt80053: {
+          title: "Comprehensive Metabolic Panel (CPT 80053)",
+          text: "A routine blood panel checking 14 markers including glucose, electrolytes, kidney function, and liver function.",
+          context: "Listed as 'Comprehensive metabolic panel' on the bill and 'Comprehensive chemistry panel' on the EOB."
+        },
+        cpt93000: {
+          title: "Electrocardiogram / ECG (CPT 93000)",
+          text: "A short test using chest leads to record electrical heart activity, including the doctor's written reading.",
+          context: "Listed as 'ECG tracing' (3rd on the bill) and as the 1st line on the EOB."
+        },
+        cpt36415: {
+          title: "Venous Blood Specimen Collection (CPT 36415)",
+          text: "The basic fee for drawing a blood sample from a vein for lab testing.",
+          context: "Listed as 'Blood draw / specimen collection' on the provider bill."
+        },
+        cpt29881: {
+          title: "Outpatient Surgery Facility Fee (CPT 29881-SG)",
+          text: "Covers the hospital's operating room, nursing staff, surgical equipment, and recovery area for outpatient knee arthroscopy.",
+          context: "The -SG modifier identifies this as the hospital facility charge."
+        },
+        rev0370: {
+          title: "Hospital Anesthesia Supplies (Rev Code 0370)",
+          text: "Covers the hospital-owned anesthesia machine, breathing supplies, medications, and monitoring equipment used during surgery. It does not cover the anesthesiologist's fee.",
+          context: "Hospitals bill supplies under Rev Code 0370 while the physician group bills the doctor under CPT 01400."
+        },
+        cpt01400: {
+          title: "Anesthesia Physician Services (CPT 01400)",
+          text: "Covers the anesthesiologist's professional medical service administering and monitoring anesthesia during the knee procedure.",
+          context: "Billed by Midtown Anesthesia Associates. The $450 bill conflicts with the $180 EOB share by $270."
+        }
+      };
+
+      return items[key] || null;
+    }
+
     let currentVisitId = "visit1";
-    let selectedLineId = VISITS.visit1.defaultSelectedId;
-    let activeCostFilter = null; // 'deductible' | 'coinsurance' | null
+    let selectedLineId = VISITS.visit1.defaultLineId;
+    let costFilter = null;
     let triageLineId = null;
-    let triageAnswers = { q1: "yes", q2: "yes" };
+    let triageState = { q1: "yes", q2: "yes" };
 
     function fmt(n) {
       return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1601,82 +1495,78 @@
 
     function switchVisit(visitId) {
       currentVisitId = visitId;
-      selectedLineId = VISITS[visitId].defaultSelectedId;
-      activeCostFilter = null;
+      selectedLineId = VISITS[visitId].defaultLineId;
+      costFilter = null;
       closePopover();
-      document.getElementById("btnVisit1").classList.toggle("active", visitId === "visit1");
-      document.getElementById("btnVisit2").classList.toggle("active", visitId === "visit2");
+      document.getElementById("tabVisit1").classList.toggle("active", visitId === "visit1");
+      document.getElementById("tabVisit2").classList.toggle("active", visitId === "visit2");
       renderAll();
     }
 
     function renderAll() {
       renderHeader();
-      renderMismatchBanner();
+      renderAlertStrip();
       renderWaterfall();
-      renderPatientShare();
-      renderComparison();
+      renderShareCard();
+      renderTables();
       renderInspector();
     }
 
     function renderHeader() {
       const v = VISITS[currentVisitId];
-      const badgeClass = v.statusKind === "ok" ? "badge-ok" : "badge-warn";
-      const balBoxClass = v.hasMismatch ? "balance-box has-mismatch" : "balance-box";
+      const t = v.totals;
+      const badgeCls = v.statusKind === "ok" ? "badge-ok" : "badge-alert";
+      const panelCls = v.hasMismatch ? "balance-panel has-issue" : "balance-panel";
 
-      let balanceRightHtml = "";
-      if (v.hasMismatch) {
-        balanceRightHtml = `
+      const rightBlock = v.hasMismatch
+        ? `
           <div>
-            <div class="balance-label">EOB Verified Total</div>
-            <div class="balance-amount" style="color: var(--teal);">${fmt(v.totals.eobOwed)}</div>
-            <div class="balance-sub">Provider bills ask for <strong style="color:var(--red);">${fmt(v.totals.billOwed)}</strong> (+${fmt(v.totals.billOwed - v.totals.eobOwed)} mismatch)</div>
+            <div class="balance-kicker">EOB Verified Total</div>
+            <div class="balance-value" style="color:var(--ok);">${fmt(t.eobOwed)}</div>
+            <div class="balance-note">Provider bills request <strong style="color:var(--alert);">${fmt(t.billOwed)}</strong> (+${fmt(t.billOwed - t.eobOwed)} difference)</div>
           </div>
-          <button class="btn btn-danger" onclick="openTriage('v2_anes_doc')">Review Mismatch</button>
-        `;
-      } else {
-        balanceRightHtml = `
+          <button class="btn btn-alert" onclick="openTriage('v2_anes_doc')">Review mismatch</button>
+        `
+        : `
           <div>
-            <div class="balance-label">Verified Amount Due</div>
-            <div class="balance-amount">${fmt(v.totals.eobOwed)}</div>
-            <div class="balance-sub">Bill &amp; EOB match • Pay by <strong>${v.dueDate}</strong></div>
+            <div class="balance-kicker">Verified Balance Due</div>
+            <div class="balance-value">${fmt(t.eobOwed)}</div>
+            <div class="balance-note">Bill matches EOB. Due by <strong>${v.dueDate}</strong>.</div>
           </div>
-          <button class="btn btn-outline" onclick="openTriage('${selectedLineId}')">Verify Selected Line</button>
+          <button class="btn btn-outline" onclick="openTriage('${selectedLineId}')">Check selected line</button>
         `;
-      }
 
       document.getElementById("visitHeader").innerHTML = `
         <div>
-          <div class="visit-meta-top">
+          <div class="visit-title-row">
             <h1 class="visit-title">${v.title}</h1>
-            <span class="status-badge ${badgeClass}">${v.statusText}</span>
+            <span class="badge ${badgeCls}">${v.statusLabel}</span>
           </div>
-          <div class="meta-strip">
+          <div class="meta-row">
             <span>Patient: <strong>${v.patient}</strong></span>
-            <span>Date of Service: <strong>${v.dateOfService}</strong></span>
-            <span>Insurer: <strong>${v.insurer}</strong></span>
-            <span>Claim #: <strong>${v.claimNumber}</strong></span>
+            <span>Service date: <strong>${v.dateOfService}</strong></span>
+            <span>Plan: <strong>${v.insurer}, ${v.planName}</strong></span>
+            <span>Claim: <strong>${v.claimNumber}</strong></span>
           </div>
         </div>
-        <div class="${balBoxClass}">
-          ${balanceRightHtml}
-        </div>
+        <div class="${panelCls}">${rightBlock}</div>
       `;
     }
 
-    function renderMismatchBanner() {
+    function renderAlertStrip() {
       const v = VISITS[currentVisitId];
-      const wrap = document.getElementById("mismatchBannerWrap");
+      const wrap = document.getElementById("alertStripWrap");
       if (!v.hasMismatch) {
         wrap.innerHTML = "";
         return;
       }
       wrap.innerHTML = `
-        <div class="mismatch-banner">
-          <div class="mismatch-banner-text">
-            <h3>Hold Payment on Anesthesia Physician Fee — Possible Premature Bill (+$270.00)</h3>
-            <p>Midtown Anesthesia Associates billed <strong>$450.00</strong>, but your finalized Northstar EOB shows <strong>$180.00</strong> patient responsibility. Your two hospital charges ($200 + $100) match the EOB; the separate hospital anesthesia supply charge is a legitimate facility split, not a duplicate.</p>
+        <div class="alert-strip">
+          <div>
+            <h2>Hold payment on Anesthesia Physician Services (+$270.00 difference)</h2>
+            <p>Midtown Anesthesia Associates billed <strong>$450.00</strong>, which equals the allowed amount before Northstar's <strong>$270.00</strong> insurance payment is applied. Your finalized EOB shows <strong>$180.00</strong> due for that line. The two Midtown General Hospital lines ($300 and $100) match the EOB.</p>
           </div>
-          <button class="btn btn-danger" onclick="openTriage('v2_anes_doc')">Open Guided Error Triage &rarr;</button>
+          <button class="btn btn-alert" onclick="openTriage('v2_anes_doc')">Open error triage</button>
         </div>
       `;
     }
@@ -1684,288 +1574,274 @@
     function renderWaterfall() {
       const v = VISITS[currentVisitId];
       const t = v.totals;
-      document.getElementById("waterfallClaimTag").textContent = "Claim #" + v.claimNumber;
-      document.getElementById("waterfallSubtitle").textContent = v.hasMismatch
-        ? "Based on finalized Northstar EOB totals (before resolving the +$270 provider billing mismatch)."
-        : "Step-by-step progression from original charges to your verified share.";
+
+      document.getElementById("claimBadge").textContent = "Claim " + v.claimNumber;
+      document.getElementById("waterfallSub").textContent = v.hasMismatch
+        ? "Shows finalized Northstar EOB totals before resolving the $270 provider billing mismatch."
+        : "Step-by-step progression from original billed charges to your final balance.";
 
       const maxVal = t.billed;
-      const chartH = 175;
+      const chartH = 165;
       const topPad = 24;
       const baseY = topPad + chartH;
-      const scale = (val) => (val / maxVal) * chartH;
+      const s = (val) => (val / maxVal) * chartH;
 
-      // Waterfall coordinates
-      const hBilled = scale(t.billed);
+      const hBilled = s(t.billed);
       const yBilled = baseY - hBilled;
 
-      const hDisc = scale(t.discount);
+      const hDisc = s(t.discount);
       const yDisc = yBilled;
 
-      const hAllow = scale(t.allowed);
+      const hAllow = s(t.allowed);
       const yAllow = baseY - hAllow;
 
-      const hPaid = scale(t.planPaid);
+      const hPaid = s(t.planPaid);
       const yPaid = yAllow;
 
-      const hOwe = scale(t.eobOwed);
+      const hOwe = s(t.eobOwed);
       const yOwe = baseY - hOwe;
 
-      // Split the final "What You Owe" bar visually into Deductible (bottom) + Coinsurance (top)
-      const hDed = scale(t.deductible);
-      const hCoins = scale(t.coinsurance);
-      const yDed = baseY - hDed;
-      const yCoins = yDed - hCoins;
+      document.getElementById("waterfallSvg").innerHTML = `
+        <svg viewBox="0 0 640 242" width="100%" height="232" role="img" aria-label="Cost progression waterfall chart">
+          <line x1="20" y1="${baseY}" x2="620" y2="${baseY}" stroke="#cbd5e1" stroke-width="1.5"/>
 
-      const svg = `
-        <svg viewBox="0 0 650 250" width="100%" height="238" role="img" aria-label="Cost progression waterfall chart">
-          <!-- Baseline -->
-          <line x1="20" y1="${baseY}" x2="630" y2="${baseY}" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="120" y1="${yBilled}" x2="156" y2="${yBilled}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <line x1="240" y1="${yAllow}" x2="276" y2="${yAllow}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <line x1="360" y1="${yAllow}" x2="396" y2="${yAllow}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <line x1="480" y1="${yOwe}" x2="516" y2="${yOwe}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
 
-          <!-- Connector dashed lines -->
-          <line x1="126" y1="${yBilled}" x2="162" y2="${yBilled}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
-          <line x1="248" y1="${yAllow}" x2="284" y2="${yAllow}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
-          <line x1="370" y1="${yAllow}" x2="406" y2="${yAllow}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
-          <line x1="492" y1="${yOwe}" x2="528" y2="${yOwe}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <rect x="36" y="${yBilled}" width="84" height="${hBilled}" rx="4" fill="#2c3e50"/>
+          <text x="78" y="${yBilled - 7}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">${fmtWhole(t.billed)}</text>
+          <text x="78" y="${baseY + 17}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2430">Billed</text>
+          <text x="78" y="${baseY + 31}" text-anchor="middle" font-size="10.5" fill="#6b7280">Original charge</text>
 
-          <!-- 1. Total Billed -->
-          <rect x="40" y="${yBilled}" width="86" height="${hBilled}" rx="6" fill="#1e3a5f"/>
-          <text x="83" y="${yBilled - 7}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f2b46">${fmtWhole(t.billed)}</text>
-          <text x="83" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Total Billed</text>
-          <text x="83" y="${baseY + 32}" text-anchor="middle" font-size="10.5" fill="#64748b">Sticker price</text>
+          <rect x="156" y="${yDisc}" width="84" height="${hDisc}" rx="4" fill="#d9e0e7" stroke="#9aa5b1" stroke-dasharray="4 2"/>
+          <text x="198" y="${yDisc + hDisc / 2 + 4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#374151">&minus;${fmtWhole(t.discount)}</text>
+          <text x="198" y="${baseY + 17}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4b5563">Discount</text>
+          <text x="198" y="${baseY + 31}" text-anchor="middle" font-size="10.5" fill="#6b7280">Written off</text>
 
-          <!-- 2. Network Discount -->
-          <rect x="162" y="${yDisc}" width="86" height="${hDisc}" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-dasharray="4 2"/>
-          <text x="205" y="${yDisc + hDisc / 2 + 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">&minus;${fmtWhole(t.discount)}</text>
-          <text x="205" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Network Discount</text>
-          <text x="205" y="${baseY + 32}" text-anchor="middle" font-size="10.5" fill="#64748b">Written off ($0 owed)</text>
+          <rect x="276" y="${yAllow}" width="84" height="${hAllow}" rx="4" fill="#1d5fa7"/>
+          <text x="318" y="${yAllow - 7}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5fa7">${fmtWhole(t.allowed)}</text>
+          <text x="318" y="${baseY + 17}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2430">Allowed</text>
+          <text x="318" y="${baseY + 31}" text-anchor="middle" font-size="10.5" fill="#6b7280">Network rate</text>
 
-          <!-- 3. Plan Allowed -->
-          <rect x="284" y="${yAllow}" width="86" height="${hAllow}" rx="6" fill="#3b82f6"/>
-          <text x="327" y="${yAllow - 7}" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">${fmtWhole(t.allowed)}</text>
-          <text x="327" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Plan Allowed</text>
-          <text x="327" y="${baseY + 32}" text-anchor="middle" font-size="10.5" fill="#64748b">In-network rate</text>
+          <rect x="396" y="${yPaid}" width="84" height="${hPaid}" rx="4" fill="#9bc2e6"/>
+          <text x="438" y="${yPaid + hPaid / 2 + 4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#143a63">&minus;${fmtWhole(t.planPaid)}</text>
+          <text x="438" y="${baseY + 17}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5fa7">Plan Paid</text>
+          <text x="438" y="${baseY + 31}" text-anchor="middle" font-size="10.5" fill="#6b7280">Insurer share</text>
 
-          <!-- 4. Plan Paid -->
-          <rect x="406" y="${yPaid}" width="86" height="${hPaid}" rx="6" fill="#7dd3fc"/>
-          <text x="449" y="${yPaid + hPaid / 2 + 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">&minus;${fmtWhole(t.planPaid)}</text>
-          <text x="449" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Plan Paid</text>
-          <text x="449" y="${baseY + 32}" text-anchor="middle" font-size="10.5" fill="#64748b">Insurer paid</text>
-
-          <!-- 5. Patient Responsibility (Stacked: Coinsurance top + Deductible bottom) -->
-          <rect x="528" y="${yCoins}" width="86" height="${Math.max(hCoins, 2)}" rx="4" fill="#2563eb"/>
-          <rect x="528" y="${yDed}" width="86" height="${Math.max(hDed, 2)}" rx="4" fill="#0f766e"/>
-          <rect x="528" y="${yOwe}" width="86" height="${hOwe}" rx="6" fill="none" stroke="#0f2b46" stroke-width="1.5"/>
-          <text x="571" y="${yOwe - 7}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">${fmtWhole(t.eobOwed)}</text>
-          <text x="571" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">What You Owe</text>
-          <text x="571" y="${baseY + 32}" text-anchor="middle" font-size="10.5" fill="#0f766e">Ded. + Coins. &rarr;</text>
+          <rect x="516" y="${yOwe}" width="84" height="${hOwe}" rx="4" fill="#1b6b4c"/>
+          <text x="558" y="${yOwe - 7}" text-anchor="middle" font-size="13" font-weight="700" fill="#1b6b4c">${fmtWhole(t.eobOwed)}</text>
+          <text x="558" y="${baseY + 17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b6b4c">Your Share</text>
+          <text x="558" y="${baseY + 31}" text-anchor="middle" font-size="10.5" fill="#1b6b4c">${fmtWhole(t.deductible)} + ${fmtWhole(t.coinsurance)}</text>
         </svg>
       `;
-      document.getElementById("waterfallChart").innerHTML = svg;
 
-      document.getElementById("waterfallEq").innerHTML = `
-        <span class="eq-chip eq-billed">${fmtWhole(t.billed)} Billed</span>
+      document.getElementById("equationBar").innerHTML = `
+        <span class="eq-pill">${fmtWhole(t.billed)} Billed</span>
         <span>&minus;</span>
-        <span class="eq-chip eq-disc">${fmtWhole(t.discount)} Discount</span>
+        <span class="eq-pill">${fmtWhole(t.discount)} Discount</span>
         <span>=</span>
-        <span class="eq-chip eq-allow">${fmtWhole(t.allowed)} Allowed</span>
-        <span style="color:#94a3b8; margin:0 4px;">|</span>
-        <span class="eq-chip eq-allow">${fmtWhole(t.allowed)} Allowed</span>
+        <span class="eq-pill">${fmtWhole(t.allowed)} Allowed</span>
+        <span style="color:#9ca3af;">|</span>
+        <span class="eq-pill">${fmtWhole(t.allowed)} Allowed</span>
         <span>&minus;</span>
-        <span class="eq-chip eq-paid">${fmtWhole(t.planPaid)} Plan Paid</span>
+        <span class="eq-pill">${fmtWhole(t.planPaid)} Plan Paid</span>
         <span>=</span>
-        <span class="eq-chip eq-owe">${fmtWhole(t.eobOwed)} You Owe</span>
+        <span class="eq-pill eq-final">${fmtWhole(t.eobOwed)} Your Share</span>
       `;
     }
 
-    function renderPatientShare() {
+    function renderShareCard() {
       const v = VISITS[currentVisitId];
       const t = v.totals;
       const dedPct = Math.round((t.deductible / t.eobOwed) * 100);
       const coinsPct = 100 - dedPct;
 
-      document.getElementById("shareCardTitle").innerHTML = `
-        What Makes Up Your ${fmtWhole(t.eobOwed)} Share?
+      document.getElementById("shareTitle").innerHTML = `
+        Breakdown of your ${fmt(t.eobOwed)} share
         <button class="info-btn" onclick="openPopover(event, 'memberResp')" aria-label="Explain member responsibility">i</button>
       `;
 
-      document.getElementById("patientShareBox").innerHTML = `
-        <div class="share-total-row">
-          <span style="font-size:13px; font-weight:700; color:var(--navy);">Verified Patient Responsibility</span>
-          <span class="share-total-amt">${fmt(t.eobOwed)}</span>
+      document.getElementById("shareBody").innerHTML = `
+        <div class="share-top">
+          <span style="font-size:13px; font-weight:600; color:var(--ink-soft);">EOB Member Responsibility</span>
+          <span class="share-amount">${fmt(t.eobOwed)}</span>
         </div>
 
-        <div class="stacked-bar" aria-label="Deductible vs Coinsurance split">
-          <div class="bar-ded" style="width:${dedPct}%;">${dedPct}% Ded.</div>
-          <div class="bar-coins" style="width:${coinsPct}%;">${coinsPct}% Coins.</div>
+        <div class="share-bar" aria-label="Deductible and coinsurance split">
+          <div class="share-seg-ded" style="width:${dedPct}%;">${dedPct >= 16 ? dedPct + "% Ded." : ""}</div>
+          <div class="share-seg-coins" style="width:${coinsPct}%;">${coinsPct}% Coins.</div>
         </div>
 
-        <div class="share-parts">
-          <div class="share-part-item ${activeCostFilter === 'deductible' ? 'active-filter' : ''}" onclick="toggleCostFilter('deductible')">
-            <div class="share-part-top">
-              <div class="share-part-name">
-                <span class="swatch" style="background:#0f766e;"></span>
-                Deductible Applied
-                <button class="info-btn" onclick="event.stopPropagation(); openPopover(event, 'deductible')">i</button>
+        <div class="share-list">
+          <div class="share-item ${costFilter === 'deductible' ? 'active' : ''}" onclick="toggleCostFilter('deductible')">
+            <div class="share-item-head">
+              <div class="share-item-title">
+                <span class="swatch" style="background:var(--ok);"></span>
+                Deductible applied
+                <button class="info-btn" onclick="event.stopPropagation(); openPopover(event, 'deductible')" aria-label="Explain deductible">i</button>
               </div>
-              <div class="share-part-val">${fmt(t.deductible)}</div>
+              <div class="share-item-val">${fmt(t.deductible)}</div>
             </div>
-            <div class="share-part-desc">${v.deductibleNote}</div>
+            <div class="share-item-desc">${v.deductibleNote}</div>
           </div>
 
-          <div class="share-part-item ${activeCostFilter === 'coinsurance' ? 'active-filter' : ''}" onclick="toggleCostFilter('coinsurance')">
-            <div class="share-part-top">
-              <div class="share-part-name">
-                <span class="swatch" style="background:#2563eb;"></span>
-                Coinsurance (Your % Share)
-                <button class="info-btn" onclick="event.stopPropagation(); openPopover(event, 'coinsurance')">i</button>
+          <div class="share-item ${costFilter === 'coinsurance' ? 'active' : ''}" onclick="toggleCostFilter('coinsurance')">
+            <div class="share-item-head">
+              <div class="share-item-title">
+                <span class="swatch" style="background:var(--primary);"></span>
+                Coinsurance (${v.coinsurancePct}%)
+                <button class="info-btn" onclick="event.stopPropagation(); openPopover(event, 'coinsurance')" aria-label="Explain coinsurance">i</button>
               </div>
-              <div class="share-part-val">${fmt(t.coinsurance)}</div>
+              <div class="share-item-val">${fmt(t.coinsurance)}</div>
             </div>
-            <div class="share-part-desc">${v.coinsuranceNote}</div>
+            <div class="share-item-desc">${v.coinsuranceNote}</div>
           </div>
         </div>
 
-        <div class="not-discount-note">
-          <strong>Key check:</strong> Your ${fmtWhole(t.eobOwed)} balance equals <strong>${fmtWhole(t.deductible)} deductible + ${fmtWhole(t.coinsurance)} coinsurance</strong> (not a simple discount off the ${fmtWhole(t.billed)} sticker price).
-          ${activeCostFilter ? `<button class="link-action" style="margin-left:6px;" onclick="toggleCostFilter(null)">Clear highlight</button>` : ""}
+        <div class="share-footnote">
+          Your ${fmt(t.eobOwed)} balance is <strong>${fmt(t.deductible)} deductible + ${fmt(t.coinsurance)} coinsurance</strong>, rather than a flat discount off the original ${fmt(t.billed)} charge.
+          ${costFilter ? `<button class="text-btn" style="margin-left:6px;" onclick="toggleCostFilter(null)">Clear highlight</button>` : ""}
         </div>
       `;
     }
 
     function toggleCostFilter(kind) {
-      activeCostFilter = (activeCostFilter === kind) ? null : kind;
-      renderPatientShare();
-      renderComparison();
+      costFilter = (costFilter === kind) ? null : kind;
+      renderShareCard();
+      renderTables();
     }
 
-    function renderComparison() {
+    function renderTables() {
       const v = VISITS[currentVisitId];
-      const alignOrder = document.getElementById("alignOrderToggle").checked;
+      const t = v.totals;
+      const sortAligned = document.getElementById("sortToggle").checked;
 
-      // Update headers
-      document.getElementById("billOrgName").textContent = currentVisitId === "visit1"
-        ? "Summit Ridge Family Practice — Patient Bill"
-        : "Provider Bills — Outpatient Surgery (2 Billers)";
-      document.getElementById("billDocMeta").textContent = `Account #${v.providerAccount} • Statement Date: ${v.statementDate}`;
-      document.getElementById("billDueTag").textContent = `Due ${v.dueDate}`;
-      document.getElementById("billCol3Header").textContent = v.hasMismatch ? "Bill Asks / Status" : "Match Status";
+      document.getElementById("billTitle").textContent = currentVisitId === "visit1"
+        ? "Summit Ridge Family Practice (Patient Statement)"
+        : "Provider Statements (Hospital & Anesthesia Group)";
+      document.getElementById("billMeta").textContent = `Account ${v.providerAccount} | Statement date: ${v.statementDate}`;
+      document.getElementById("billDue").textContent = `Due ${v.dueDate}`;
+      document.getElementById("billStatusCol").textContent = v.hasMismatch ? "Bill / Status" : "Status";
 
-      document.getElementById("eobOrgName").textContent = `${v.insurer} — Explanation of Benefits (EOB)`;
-      document.getElementById("eobDocMeta").textContent = `Claim #${v.claimNumber} • Processed: ${v.processedDate} • ${alignOrder ? "Sorted to match Bill" : "Original EOB order"}`;
+      document.getElementById("eobTitle").textContent = `${v.insurer} (Explanation of Benefits)`;
+      document.getElementById("eobMeta").textContent = `Claim ${v.claimNumber} | Processed: ${v.processedDate} | ${sortAligned ? "Sorted to match bill" : "Original EOB order"}`;
 
-      // Provider Bill rows (always billOrder)
       const billLines = [...v.lines].sort((a, b) => a.billOrder - b.billOrder);
-      document.getElementById("billTableBody").innerHTML = billLines.map((line) => {
-        const isSel = line.id === selectedLineId;
-        const isMismatch = line.status === "mismatch";
-        let badgeHtml = `<span class="status-badge badge-ok">${line.statusLabel}</span>`;
-        if (line.status === "split") badgeHtml = `<span class="status-badge badge-split">${line.statusLabel}</span>`;
-        if (isMismatch) badgeHtml = `<span class="status-badge badge-warn">${line.statusLabel}</span>`;
+      document.getElementById("billRows").innerHTML = billLines.map((line) => {
+        const sel = line.id === selectedLineId;
+        const mismatch = line.status === "mismatch";
+        let badge = `<span class="badge badge-ok">${line.statusText}</span>`;
+        if (line.status === "split") badge = `<span class="badge badge-info">${line.statusText}</span>`;
+        if (mismatch) badge = `<span class="badge badge-alert">${line.statusText}</span>`;
 
-        const orderTag = !alignOrder && line.billOrder !== line.eobOrder
-          ? `<span style="color:#64748b;">Bill #${line.billOrder} &harr; EOB #${line.eobOrder}</span>`
-          : `<span style="color:#64748b;">Line #${line.billOrder}</span>`;
+        const orderLabel = (!sortAligned && line.billOrder !== line.eobOrder)
+          ? `Bill #${line.billOrder} matches EOB #${line.eobOrder}`
+          : `Line #${line.billOrder}`;
 
         return `
-          <tr class="${isSel ? 'row-selected' : ''} ${isMismatch ? 'row-mismatch' : ''}" onclick="selectLine('${line.id}')">
+          <tr class="${sel ? 'is-selected' : ''} ${mismatch ? 'is-mismatch' : ''}" onclick="selectLine('${line.id}')">
             <td>
-              <span class="service-name">${line.billDesc}</span>
+              <span class="line-title">${line.billDesc}</span>
               <button class="info-btn" onclick="event.stopPropagation(); openPopover(event, '${line.glossaryKey}')" aria-label="Explain ${line.billDesc}">i</button>
-              <div class="row-meta">
-                ${orderTag}
-                ${v.hasMismatch ? `<span>• ${line.biller}</span>` : ""}
+              <div class="line-sub">
+                <span>${orderLabel}</span>
+                ${v.hasMismatch ? `<span>| ${line.biller}</span>` : ""}
               </div>
-              <div class="row-actions">
-                <button class="link-action" onclick="event.stopPropagation(); selectLine('${line.id}', true)">What insurance covers</button>
-                ${isMismatch
-                  ? `<button class="link-action danger" onclick="event.stopPropagation(); openTriage('${line.id}')">Review mismatch &rarr;</button>`
+              <div class="line-links">
+                <button class="text-btn" onclick="event.stopPropagation(); selectLine('${line.id}', true)">See breakdown</button>
+                ${mismatch
+                  ? `<button class="text-btn alert" onclick="event.stopPropagation(); openTriage('${line.id}')">Review mismatch</button>`
                   : line.status === "split"
-                    ? `<button class="link-action" onclick="event.stopPropagation(); openTriage('${line.id}')">Why split?</button>`
+                    ? `<button class="text-btn" onclick="event.stopPropagation(); openTriage('${line.id}')">Why two anesthesia lines?</button>`
                     : ""
                 }
               </div>
             </td>
-            <td class="num" style="font-weight:700;">${fmt(line.billed)}</td>
+            <td class="num" style="font-weight:600;">${fmt(line.billed)}</td>
             <td class="num">
-              ${v.hasMismatch ? `<div style="font-weight:800; color:${isMismatch ? 'var(--red)' : 'var(--navy)'}; margin-bottom:4px;">${fmt(line.billShare)}</div>` : ""}
-              ${badgeHtml}
+              ${v.hasMismatch ? `<div style="font-weight:700; color:${mismatch ? 'var(--alert)' : 'var(--ink)'}; margin-bottom:4px;">${fmt(line.billShare)}</div>` : ""}
+              ${badge}
             </td>
           </tr>
         `;
       }).join("");
 
-      // Bill Footer
-      const t = v.totals;
-      document.getElementById("billFooter").innerHTML = `
-        <div class="doc-summary-line">
-          <span>Total Charges Billed</span>
+      const unpostedPayNote = v.hasMismatch
+        ? `<div class="foot-row" style="font-size:12px; color:var(--alert);"><span>Unposted insurance payment (Anesthesia group)</span><span>$270.00 missing</span></div>`
+        : "";
+
+      document.getElementById("billFoot").innerHTML = `
+        <div class="foot-row">
+          <span>Total billed charges</span>
           <strong>${fmt(t.billed)}</strong>
         </div>
-        <div class="doc-summary-line">
-          <span>Insurance contractual adjustment <button class="info-btn" onclick="openPopover(event, 'adjustment')">i</button></span>
-          <span>&minus;${fmt(v.hasMismatch ? (t.discount - 270) : t.discount)}</span>
+        <div class="foot-row">
+          <span>Insurance contractual adjustment <button class="info-btn" onclick="openPopover(event, 'adjustment')" aria-label="Explain adjustment">i</button></span>
+          <span>&minus;${fmt(t.discount)}</span>
         </div>
-        <div class="doc-summary-line">
-          <span>Insurance payment posted</span>
-          <span>&minus;${fmt(t.planPaid)}</span>
+        <div class="foot-row">
+          <span>Insurance payments posted on statements</span>
+          <span>&minus;${fmt(t.planPaidPosted)}</span>
         </div>
-        <div class="doc-summary-line total">
-          <span>Current Provider Bill Total</span>
-          <span style="color:${v.hasMismatch ? 'var(--red)' : 'var(--teal)'};">${fmt(t.billOwed)}</span>
+        ${unpostedPayNote}
+        <div class="foot-row foot-total">
+          <span>Total requested on provider statements</span>
+          <span style="color:${v.hasMismatch ? 'var(--alert)' : 'var(--ok)'};">${fmt(t.billOwed)}</span>
         </div>
       `;
 
-      // EOB rows (either original EOB order or aligned to Bill order)
-      const eobLines = [...v.lines].sort((a, b) => alignOrder ? (a.billOrder - b.billOrder) : (a.eobOrder - b.eobOrder));
-      document.getElementById("eobTableBody").innerHTML = eobLines.map((line) => {
-        const isSel = line.id === selectedLineId;
-        const isMismatch = line.status === "mismatch";
-        const isCostHi = (activeCostFilter === "deductible" && line.deductible > 0) ||
-                         (activeCostFilter === "coinsurance" && line.coinsurance > 0);
+      const eobLines = [...v.lines].sort((a, b) => sortAligned ? (a.billOrder - b.billOrder) : (a.eobOrder - b.eobOrder));
+      document.getElementById("eobRows").innerHTML = eobLines.map((line) => {
+        const sel = line.id === selectedLineId;
+        const mismatch = line.status === "mismatch";
+        const hiCost = (costFilter === "deductible" && line.deductible > 0) ||
+                       (costFilter === "coinsurance" && line.coinsurance > 0);
+
         return `
-          <tr class="${isSel ? 'row-selected' : ''} ${isMismatch ? 'row-mismatch' : ''} ${isCostHi && !isSel ? 'row-cost-highlight' : ''}" onclick="selectLine('${line.id}')">
+          <tr class="${sel ? 'is-selected' : ''} ${mismatch ? 'is-mismatch' : ''} ${hiCost && !sel ? 'is-cost-match' : ''}" onclick="selectLine('${line.id}')">
             <td>
-              <span class="service-name">${line.eobDesc}</span>
+              <span class="line-title">${line.eobDesc}</span>
               <button class="info-btn" onclick="event.stopPropagation(); openPopover(event, '${line.glossaryKey}')" aria-label="Explain ${line.code}">i</button>
-              <div class="row-meta">
+              <div class="line-sub">
                 <span><strong>${line.code}</strong></span>
-                <span>• EOB #${line.eobOrder}</span>
-                ${isSel ? `<span class="status-badge badge-split" style="padding:1px 7px; font-size:11px;">Linked to Bill #${line.billOrder}</span>` : ""}
+                <span>| EOB #${line.eobOrder}</span>
+                ${sel ? `<span class="badge badge-info" style="padding:1px 6px; font-size:11px;">Linked to Bill #${line.billOrder}</span>` : ""}
               </div>
             </td>
             <td class="num">${fmtWhole(line.billed)}</td>
             <td class="num">${fmtWhole(line.allowed)}</td>
             <td class="num">${fmtWhole(line.planPaid)}</td>
-            <td class="num" style="${line.deductible > 0 ? 'font-weight:800; color:var(--teal);' : 'color:var(--muted);'}">${fmtWhole(line.deductible)}</td>
-            <td class="num" style="${line.coinsurance > 0 ? 'font-weight:700; color:var(--blue);' : 'color:var(--muted);'}">${fmtWhole(line.coinsurance)}</td>
-            <td class="num" style="font-weight:800; color:var(--navy);">${fmtWhole(line.eobShare)}</td>
+            <td class="num" style="${line.deductible > 0 ? 'font-weight:700; color:var(--ok);' : 'color:var(--muted);'}">${fmtWhole(line.deductible)}</td>
+            <td class="num" style="${line.coinsurance > 0 ? 'font-weight:600; color:var(--primary);' : 'color:var(--muted);'}">${fmtWhole(line.coinsurance)}</td>
+            <td class="num" style="font-weight:700;">${fmtWhole(line.eobShare)}</td>
           </tr>
         `;
       }).join("");
 
-      document.getElementById("eobFooter").innerHTML = `
-        <div class="doc-summary-line">
-          <span>Total Submitted / Allowed / Plan Paid</span>
+      document.getElementById("eobFoot").innerHTML = `
+        <div class="foot-row">
+          <span>Totals (Submitted / Allowed / Plan Paid)</span>
           <strong>${fmtWhole(t.billed)} / ${fmtWhole(t.allowed)} / ${fmtWhole(t.planPaid)}</strong>
         </div>
-        <div class="doc-summary-line">
-          <span>Network discount (not patient responsibility) <button class="info-btn" onclick="openPopover(event, 'adjustment')">i</button></span>
+        <div class="foot-row">
+          <span>Network discount (not owed by patient) <button class="info-btn" onclick="openPopover(event, 'adjustment')" aria-label="Explain network discount">i</button></span>
           <strong>&minus;${fmtWhole(t.discount)}</strong>
         </div>
-        <div class="doc-summary-line total">
-          <span>EOB Total Member Responsibility (${fmtWhole(t.deductible)} ded. + ${fmtWhole(t.coinsurance)} coins.)</span>
-          <span style="color:var(--teal);">${fmt(t.eobOwed)}</span>
+        <div class="foot-row foot-total">
+          <span>EOB Member Responsibility (${fmtWhole(t.deductible)} deductible + ${fmtWhole(t.coinsurance)} coinsurance)</span>
+          <span style="color:var(--ok);">${fmt(t.eobOwed)}</span>
         </div>
       `;
     }
 
-    function selectLine(lineId, scrollToInspector = false) {
+    function selectLine(lineId, scrollToPanel = false) {
       selectedLineId = lineId;
       renderHeader();
-      renderComparison();
+      renderTables();
       renderInspector();
-      if (scrollToInspector) {
+      if (scrollToPanel) {
         document.getElementById("serviceInspector").scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
@@ -1973,133 +1849,126 @@
     function renderInspector() {
       const v = VISITS[currentVisitId];
       const line = v.lines.find((l) => l.id === selectedLineId) || v.lines[0];
-      const g = GLOSSARY[line.glossaryKey];
-      const isMismatch = line.status === "mismatch";
-      const isSplit = line.status === "split";
+      const g = getGlossary(line.glossaryKey);
+      const mismatch = line.status === "mismatch";
+      const split = line.status === "split";
       const diff = line.billShare - line.eobShare;
 
-      const totalAllowed = line.allowed;
-      const patientPct = Math.round((line.eobShare / totalAllowed) * 100);
-      const insurerPct = 100 - patientPct;
+      const patientPct = Math.round((line.eobShare / line.allowed) * 100);
+      const planPct = 100 - patientPct;
 
-      let statusActionBtn = `<button class="btn btn-outline" onclick="openTriage('${line.id}')">Check This Charge in Error Triage</button>`;
-      if (isMismatch) {
-        statusActionBtn = `<button class="btn btn-danger" onclick="openTriage('${line.id}')">Open Guided Error Triage (+${fmt(diff)} Mismatch) &rarr;</button>`;
-      } else if (isSplit) {
-        statusActionBtn = `<button class="btn btn-primary" onclick="openTriage('${line.id}')">Verify Legitimate Split in Triage</button>`;
+      let cta = `<button class="btn btn-outline" onclick="openTriage('${line.id}')">Check this charge</button>`;
+      if (mismatch) {
+        cta = `<button class="btn btn-alert" onclick="openTriage('${line.id}')">Open error triage (+${fmt(diff)})</button>`;
+      } else if (split) {
+        cta = `<button class="btn btn-primary" onclick="openTriage('${line.id}')">Verify split charge</button>`;
       }
 
       document.getElementById("serviceInspector").innerHTML = `
-        <div class="card-header">
+        <div class="card-head">
           <div>
-            <div class="card-title">
-              How Insurance Processed This Service: ${line.billDesc}
-            </div>
-            <div class="card-sub">${g.body}</div>
+            <div class="card-title">How insurance processed this line: ${line.billDesc}</div>
+            <div class="card-sub">${g ? g.text : ""}</div>
           </div>
-          ${statusActionBtn}
+          ${cta}
         </div>
 
-        <div class="match-bridge">
-          <span class="status-badge badge-muted">Provider Bill #${line.billOrder}</span>
+        <div class="link-strip">
+          <span class="badge badge-neutral">Bill #${line.billOrder}</span>
           <strong>${line.billDesc}</strong>
-          <span class="bridge-arrow">&harr; Matched Automatically &harr;</span>
-          <span class="status-badge badge-split">EOB #${line.eobOrder} (${line.code})</span>
+          <span style="color:var(--primary); font-weight:700;">&harr;</span>
+          <span class="badge badge-info">EOB #${line.eobOrder} (${line.code})</span>
           <strong>${line.eobDesc}</strong>
         </div>
 
-        ${isSplit ? `
-          <div class="split-callout">
-            <h4>Legitimate Split Charge — Not a Duplicate Error</h4>
+        ${split ? `
+          <div class="split-box">
+            <h4>Separate facility and doctor charges</h4>
             <p>${line.splitNote}</p>
           </div>
         ` : ""}
 
         <div class="inspector-grid">
-          <div class="step-list">
+          <div class="steps">
             <div class="step-row">
               <div>
                 Original billed amount
-                <span class="step-note">What ${line.biller} originally charged</span>
+                <span class="step-hint">Charged by ${line.biller}</span>
               </div>
-              <div class="step-val">${fmt(line.billed)}</div>
+              <div class="step-num">${fmt(line.billed)}</div>
             </div>
             <div class="step-row">
               <div>
                 Network discount (contractual adjustment)
-                <span class="step-note">In-network discount written off — you do not pay this</span>
+                <span class="step-hint">In-network write-off, not billed to you</span>
               </div>
-              <div class="step-val" style="color:#475569;">&minus;${fmt(line.discount)}</div>
+              <div class="step-num" style="color:var(--ink-soft);">&minus;${fmt(line.discount)}</div>
             </div>
             <div class="step-row">
               <div>
                 Plan-allowed amount
-                <span class="step-note">The negotiated rate used to calculate cost-sharing</span>
+                <span class="step-hint">Negotiated rate used for cost-sharing</span>
               </div>
-              <div class="step-val" style="color:var(--blue);">${fmt(line.allowed)}</div>
+              <div class="step-num" style="color:var(--primary);">${fmt(line.allowed)}</div>
             </div>
             <div class="step-row">
               <div>
                 Deductible applied
-                <span class="step-note">${line.deductible > 0 ? "Remaining annual deductible applied to this service" : "No deductible applied to this line"}</span>
+                <span class="step-hint">${line.deductible > 0 ? "Remaining annual deductible applied to this line" : "None applied to this line"}</span>
               </div>
-              <div class="step-val">${fmt(line.deductible)}</div>
+              <div class="step-num">${fmt(line.deductible)}</div>
             </div>
             <div class="step-row">
               <div>
-                Coinsurance (your 20% share)
-                <span class="step-note">Your portion of the allowed amount after deductible</span>
+                Coinsurance (${v.coinsurancePct}%)
+                <span class="step-hint">${v.coinsurancePct}% of the allowed amount after deductible (${fmt(line.allowed - line.deductible)})</span>
               </div>
-              <div class="step-val">${fmt(line.coinsurance)}</div>
+              <div class="step-num">${fmt(line.coinsurance)}</div>
             </div>
-            <div class="step-row final-step">
+            <div class="step-row step-ok">
               <div>
-                EOB Verified Patient Responsibility
-                <span class="step-note">Deductible (${fmt(line.deductible)}) + Coinsurance (${fmt(line.coinsurance)})</span>
+                EOB verified patient responsibility
+                <span class="step-hint">${fmt(line.deductible)} deductible + ${fmt(line.coinsurance)} coinsurance</span>
               </div>
-              <div class="step-val" style="color:var(--teal);">${fmt(line.eobShare)}</div>
+              <div class="step-num" style="color:var(--ok);">${fmt(line.eobShare)}</div>
             </div>
-            ${isMismatch ? `
-              <div class="step-row mismatch-step">
+            ${mismatch ? `
+              <div class="step-row step-alert">
                 <div>
-                  Provider Bill Currently Requests
-                  <span class="step-note" style="color:#991b1b;">Conflicts with EOB by +${fmt(diff)} — adjustment appears unposted</span>
+                  Provider bill currently requests
+                  <span class="step-hint" style="color:#7d251e;">Higher than EOB by ${fmt(diff)}. The ${fmt(line.planPaid)} plan payment does not appear posted.</span>
                 </div>
-                <div class="step-val">${fmt(line.billShare)}</div>
+                <div class="step-num">${fmt(line.billShare)}</div>
               </div>
             ` : ""}
           </div>
 
           <div>
-            <div class="who-pays-bar" style="margin-top:0;">
-              <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px;">
-                Split of the ${fmt(line.allowed)} Plan-Allowed Cost
+            <div class="side-panel">
+              <h4>Share of the ${fmt(line.allowed)} allowed rate</h4>
+              <div class="split-labels">
+                <span style="color:var(--ok);">You pay: ${fmt(line.eobShare)} (${patientPct}%)</span>
+                <span style="color:var(--primary);">Plan pays: ${fmt(line.planPaid)} (${planPct}%)</span>
               </div>
-              <div class="who-pays-labels">
-                <span style="color:var(--teal);">You pay: ${fmt(line.eobShare)} (${patientPct}%)</span>
-                <span style="color:#0369a1;">Insurance pays: ${fmt(line.planPaid)} (${insurerPct}%)</span>
+              <div class="split-track">
+                <div style="width:${patientPct}%; background:var(--ok);"></div>
+                <div style="width:${planPct}%; background:#7eb0df;"></div>
               </div>
-              <div class="who-pays-track">
-                <div style="width:${patientPct}%; background:var(--teal);"></div>
-                <div style="width:${insurerPct}%; background:#38bdf8;"></div>
-              </div>
-              <div style="font-size:12px; color:var(--muted); margin-top:10px;">
-                <strong>Quick check:</strong> ${fmt(line.eobShare)} (you) + ${fmt(line.planPaid)} (Northstar) = ${fmt(line.allowed)} plan-allowed amount.
-              </div>
+              <p style="font-size:12px; color:var(--muted); margin-top:8px;">
+                ${fmt(line.eobShare)} (patient) + ${fmt(line.planPaid)} (${v.insurer}) = ${fmt(line.allowed)} allowed.
+              </p>
             </div>
 
-            <div class="who-pays-bar">
-              <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px;">
-                Reconciliation Status
-              </div>
-              ${isMismatch
-                ? `<p style="font-size:13px; color:#7f1d1d; margin-bottom:10px;"><strong>Possible billing error detected.</strong> Do not pay the ${fmt(line.billShare)} request yet. Use Guided Error Triage to verify the evidence and see who owns the fix.</p>
-                   <button class="btn btn-danger btn-xs" onclick="openTriage('${line.id}')">Start Error Triage</button>`
-                : isSplit
-                  ? `<p style="font-size:13px; color:#1e3a8a; margin-bottom:10px;"><strong>Matched &amp; explained split.</strong> Bill (${fmt(line.billShare)}) matches EOB (${fmt(line.eobShare)}). Separate hospital supply and doctor anesthesia bills are normal.</p>
-                     <button class="btn btn-outline btn-xs" onclick="openTriage('${line.id}')">Still unsure? Verify in Triage</button>`
-                  : `<p style="font-size:13px; color:#0f766e; margin-bottom:10px;"><strong>Exact match.</strong> Your provider bill (${fmt(line.billShare)}) matches your finalized EOB (${fmt(line.eobShare)}). Safe to pay when ready.</p>
-                     <button class="btn btn-outline btn-xs" onclick="openTriage('${line.id}')">Question this charge?</button>`
+            <div class="side-panel">
+              <h4>Line status</h4>
+              ${mismatch
+                ? `<p style="font-size:13px; color:#6b211c; margin-bottom:10px;">Hold payment on this ${fmt(line.billShare)} bill until Midtown Anesthesia Associates confirms whether Northstar's ${fmt(line.planPaid)} payment has posted.</p>
+                   <button class="btn btn-alert btn-sm" onclick="openTriage('${line.id}')">Open error triage</button>`
+                : split
+                  ? `<p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">Provider bill (${fmt(line.billShare)}) matches the EOB (${fmt(line.eobShare)}). Facility supply fees are normally billed separately from the anesthesiologist.</p>
+                     <button class="btn btn-outline btn-sm" onclick="openTriage('${line.id}')">Review split details</button>`
+                  : `<p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">Provider bill (${fmt(line.billShare)}) matches your finalized EOB (${fmt(line.eobShare)}).</p>
+                     <button class="btn btn-outline btn-sm" onclick="openTriage('${line.id}')">Question this charge</button>`
               }
             </div>
           </div>
@@ -2107,24 +1976,23 @@
       `;
     }
 
-    // Tap-to-Explain Popover Logic
     function openPopover(event, key) {
       event.stopPropagation();
-      const item = GLOSSARY[key];
+      const item = getGlossary(key);
       if (!item) return;
 
       const pop = document.getElementById("termPopover");
-      document.getElementById("popTerm").textContent = item.term;
-      document.getElementById("popBody").textContent = item.body;
-      document.getElementById("popExample").innerHTML = `<strong>In context:</strong> ${item.example}`;
+      document.getElementById("popTitle").textContent = item.title;
+      document.getElementById("popText").textContent = item.text;
+      document.getElementById("popContext").textContent = item.context;
 
       pop.classList.add("open");
 
       const rect = event.currentTarget.getBoundingClientRect();
-      const popW = pop.offsetWidth || 310;
-      const popH = pop.offsetHeight || 160;
+      const popW = pop.offsetWidth || 300;
+      const popH = pop.offsetHeight || 150;
 
-      let left = rect.left + window.scrollX - 10;
+      let left = rect.left - 8;
       let top = rect.bottom + 8;
 
       if (left + popW > window.innerWidth - 12) {
@@ -2158,25 +2026,20 @@
       }
     });
 
-    // Guided Error Triage Drawer Logic (Revised Prototype A)
     function openTriage(lineId) {
       closePopover();
       const v = VISITS[currentVisitId];
       const line = v.lines.find((l) => l.id === lineId) || v.lines[0];
       triageLineId = line.id;
 
-      // Default sensible verification answers based on document evidence
       if (line.triageType === "mismatch") {
-        triageAnswers = { q1: "yes", q2: "no" }; // q1: EOB lower? Yes. q2: Adjustment posted on bill? No.
-      } else if (line.triageType === "split") {
-        triageAnswers = { q1: "yes", q2: "yes" }; // q1: Different codes? Yes. q2: Amounts match EOB? Yes.
+        triageState = { q1: "yes", q2: "no" };
       } else {
-        triageAnswers = { q1: "yes", q2: "yes" }; // q1: Received service? Yes. q2: Amounts match EOB? Yes.
+        triageState = { q1: "yes", q2: "yes" };
       }
 
-      document.getElementById("drawerTitle").textContent = "Guided Error Triage";
-      document.getElementById("drawerSubtitle").textContent = `${line.billDesc} (${line.code})`;
-      renderTriageContent();
+      document.getElementById("drawerSub").textContent = `${line.billDesc} (${line.code})`;
+      renderTriage();
       document.getElementById("triageBackdrop").classList.add("open");
     }
 
@@ -2184,202 +2047,195 @@
       document.getElementById("triageBackdrop").classList.remove("open");
     }
 
-    function handleBackdropClick(e) {
+    function handleBackdrop(e) {
       if (e.target.id === "triageBackdrop") closeTriage();
     }
 
-    function setTriageAnswer(qKey, val) {
-      triageAnswers[qKey] = val;
-      renderTriageContent();
+    function updateTriage(key, val) {
+      triageState[key] = val;
+      renderTriage();
     }
 
-    function renderTriageContent() {
+    function renderTriage() {
       const v = VISITS[currentVisitId];
       const line = v.lines.find((l) => l.id === triageLineId);
       if (!line) return;
 
       const diff = line.billShare - line.eobShare;
-
-      // Questions and dynamic verdict per line type
-      let q1Text, q2Text, verdictClass, verdictTitle, verdictCopy, uncertaintyCopy, actionSummary;
+      let q1, q2, vCls, vHead, vText, limitText, recText;
 
       if (line.triageType === "mismatch") {
-        q1Text = `1. Does your finalized EOB show a lower patient share (${fmt(line.eobShare)}) than the provider bill (${fmt(line.billShare)})?`;
-        q2Text = "2. Does the provider bill show the full $450 network discount and $270 insurance payment posted?";
+        q1 = `1. Does your EOB show a lower patient share (${fmt(line.eobShare)}) than the provider bill (${fmt(line.billShare)})?`;
+        q2 = `2. Does the provider bill show Northstar's ${fmt(line.planPaid)} insurance payment posted?`;
 
-        if (triageAnswers.q1 === "yes" && triageAnswers.q2 === "no") {
-          verdictClass = "verdict-error";
-          verdictTitle = "Likely Billing Error — High Confidence (Premature Statement)";
-          verdictCopy = `The provider statement asks for ${fmt(line.billShare)}, which is ${fmt(diff)} above your finalized EOB share (${fmt(line.eobShare)}). This pattern typically occurs when an outside physician group bills before posting the insurer's in-network adjustment.`;
-          uncertaintyCopy = "ClearBill compares your uploaded bill and EOB, but cannot see insurer payments currently in transit or special out-of-network exceptions. Ask the billing office whether Claim #" + v.claimNumber + " has posted before making any payment.";
-          actionSummary = `Hold payment on this ${fmt(line.billShare)} line and request an updated ${fmt(line.eobShare)} bill referencing Claim #${v.claimNumber}.`;
-        } else if (triageAnswers.q1 === "yes" && triageAnswers.q2 === "yes") {
-          verdictClass = "verdict-uncertain";
-          verdictTitle = "Needs Clarification — Moderate Confidence";
-          verdictCopy = `If the provider already posted the insurance adjustment and payment yet still shows ${fmt(line.billShare)}, there may be a balance carried over from another visit or a coding mismatch.`;
-          uncertaintyCopy = "Request an itemized ledger from Midtown Anesthesia Associates showing how Northstar's payment was applied to date of service " + v.dateOfService + ".";
-          actionSummary = "Request an itemized payment ledger from the anesthesia billing office before paying.";
+        if (triageState.q1 === "yes" && triageState.q2 === "no") {
+          vCls = "v-alert";
+          vHead = "Likely billing error (high confidence): unposted insurance payment";
+          vText = `The statement asks for ${fmt(line.billShare)}, which matches the full allowed rate (${fmt(line.allowed)}) after the ${fmt(line.discount)} network discount. It is ${fmt(diff)} above your EOB share (${fmt(line.eobShare)}), which matches Northstar's ${fmt(line.planPaid)} plan payment.`;
+          limitText = `This check compares your statement against the finalized EOB (${v.processedDate}), but it cannot see insurer payments currently in transit to the billing office. Ask whether Claim ${v.claimNumber} has posted before paying.`;
+          recText = `Hold payment on this ${fmt(line.billShare)} charge and ask Midtown Anesthesia Associates to re-issue a ${fmt(line.eobShare)} statement after posting Northstar's payment.`;
+        } else if (triageState.q1 === "yes" && triageState.q2 === "yes") {
+          vCls = "v-warn";
+          vHead = "Needs billing office review (moderate confidence)";
+          vText = `If the ${fmt(line.planPaid)} insurance payment is already listed on your statement and the balance is still ${fmt(line.billShare)}, there may be a separate prior balance or a claim coding discrepancy.`;
+          limitText = "ClearBill only checks the lines uploaded for this date of service and cannot see prior account balances.";
+          recText = "Ask Midtown Anesthesia Associates for an itemized account ledger for date of service " + v.dateOfService + ".";
         } else {
-          verdictClass = "verdict-uncertain";
-          verdictTitle = "Double-Check Document Versions — Low Confidence";
-          verdictCopy = "Your answers do not match the EOB figures on file. Confirm you are looking at the newest statement and the finalized EOB for Claim #" + v.claimNumber + ".";
-          uncertaintyCopy = "Updated EOB revisions can replace earlier estimates. Verify processed dates before opening a formal dispute.";
-          actionSummary = "Confirm the latest claim status with Northstar Health Plan Member Services.";
+          vCls = "v-warn";
+          vHead = "Check statement dates (low confidence)";
+          vText = `Your answers differ from the figures loaded for Claim ${v.claimNumber}. Check whether a newer statement or revised EOB has been issued.`;
+          limitText = "Revised EOBs replace earlier statements. Confirm the most recent processed date before starting a dispute.";
+          recText = "Check Northstar Health Plan Member Services to verify whether Claim " + v.claimNumber + " was updated.";
         }
       } else if (line.triageType === "split") {
-        q1Text = "1. Do the two anesthesia lines use different billing codes (Hospital Supplies Rev Code 0370 vs. Doctor CPT 01400)?";
-        q2Text = `2. Does this hospital supply bill (${fmt(line.billShare)}) match your EOB patient responsibility (${fmt(line.eobShare)})?`;
+        q1 = "1. Do the two anesthesia lines have different billing codes (Hospital Supplies Rev Code 0370 vs. Doctor CPT 01400)?";
+        q2 = `2. Does this hospital supply bill (${fmt(line.billShare)}) match your EOB share (${fmt(line.eobShare)})?`;
 
-        if (triageAnswers.q1 === "yes" && triageAnswers.q2 === "yes") {
-          verdictClass = "verdict-split";
-          verdictTitle = "Likely Legitimate Split — Not a Duplicate Error";
-          verdictCopy = "Hospitals routinely bill separately for anesthesia equipment, gases, and recovery supplies (Rev Code 0370), while the anesthesiologist bills separately for professional services (CPT 01400). Because codes are distinct and your $100 share matches the EOB, this line does not appear to be an error.";
-          uncertaintyCopy = "ClearBill verifies code separation and EOB alignment, though it cannot confirm individual supply quantities used in surgery. You can still request an itemized hospital supply sheet if you want line-by-line detail.";
-          actionSummary = "No dispute needed for this $100.00 hospital supply charge. Focus your dispute on the separate $450.00 anesthesia physician bill.";
+        if (triageState.q1 === "yes" && triageState.q2 === "yes") {
+          vCls = "v-info";
+          vHead = "Likely legitimate split billing (not a duplicate)";
+          vText = "Hospitals bill separately for operating room anesthesia supplies and equipment (Rev Code 0370), while the physician group bills for the anesthesiologist (CPT 01400). Because the codes are separate and the $100.00 amount matches your EOB, this line does not look like a duplicate.";
+          limitText = "ClearBill checks code separation and EOB alignment, though it cannot verify individual supply quantities used during surgery. You can still ask hospital billing for an itemized supply list if needed.";
+          recText = "No dispute is needed on this $100.00 hospital line. Focus follow-up on the separate $450.00 physician statement.";
         } else {
-          verdictClass = "verdict-uncertain";
-          verdictTitle = "Possible Duplicate or Mismatch — Verify With Billing";
-          verdictCopy = "If both bills use identical codes or the amount does not match your EOB, contact hospital billing to verify that anesthesia supplies were not billed twice.";
-          uncertaintyCopy = "Ask specifically whether Rev Code 0370 overlaps with any line submitted by Midtown Anesthesia Associates.";
-          actionSummary = "Call Midtown General Hospital Billing to confirm no overlapping codes were billed.";
+          vCls = "v-warn";
+          vHead = "Possible duplicate or mismatch: confirm with hospital billing";
+          vText = "If both statements list the same code or the dollar amount does not match your EOB, call hospital billing to check for overlap.";
+          limitText = "Only the hospital billing department can confirm whether two facility lines were submitted for the same code.";
+          recText = "Call Midtown General Hospital Billing and reference Rev Code 0370.";
         }
       } else {
-        q1Text = `1. Do you recognize receiving "${line.billDesc}" on ${v.dateOfService}?`;
-        q2Text = `2. Does the provider's requested share (${fmt(line.billShare)}) match your EOB share (${fmt(line.eobShare)})?`;
+        q1 = `1. Do you recognize receiving "${line.billDesc}" on ${v.dateOfService}?`;
+        q2 = `2. Does the provider bill (${fmt(line.billShare)}) match your EOB share (${fmt(line.eobShare)})?`;
 
-        if (triageAnswers.q1 === "yes" && triageAnswers.q2 === "yes") {
-          verdictClass = "verdict-ok";
-          verdictTitle = "Verified Match — No Billing Error Detected";
-          verdictCopy = `Your provider bill and insurer EOB agree on ${fmt(line.eobShare)} (${fmt(line.deductible)} deductible + ${fmt(line.coinsurance)} coinsurance). The ${fmt(line.discount)} network discount and ${fmt(line.planPaid)} plan payment were applied properly.`;
-          uncertaintyCopy = "ClearBill confirms bill-to-EOB math consistency, but cannot verify clinical coding accuracy if you believe a simpler service code should have been billed.";
-          actionSummary = `No dispute needed. Safe to pay ${fmt(line.eobShare)} by ${v.dueDate}.`;
-        } else if (triageAnswers.q1 === "no") {
-          verdictClass = "verdict-error";
-          verdictTitle = "Unrecognized Service — Potential Coding or Billing Error";
-          verdictCopy = `Even though the EOB and bill numbers match, you should never pay for a service you did not receive. Request the clinical visit notes and verify why ${line.code} was billed.`;
-          uncertaintyCopy = "Sometimes medical terms sound unfamiliar (for example, 'Comprehensive chemistry panel' is a routine blood test). Check the plain-language (i) definition first before calling.";
-          actionSummary = `Call ${line.contactOffice} to request an itemized explanation for ${line.code}.`;
+        if (triageState.q1 === "yes" && triageState.q2 === "yes") {
+          vCls = "v-ok";
+          vHead = "Verified match: no billing error detected";
+          vText = `The provider statement and EOB both show ${fmt(line.eobShare)} (${fmt(line.deductible)} deductible plus ${fmt(line.coinsurance)} coinsurance). The ${fmt(line.discount)} network discount and ${fmt(line.planPaid)} plan payment line up.`;
+          limitText = "ClearBill checks math consistency between your bill and EOB, but cannot verify clinical coding accuracy if you think a different visit level should have been billed.";
+          recText = `No dispute needed. Safe to pay ${fmt(line.eobShare)} by ${v.dueDate}.`;
+        } else if (triageState.q1 === "no") {
+          vCls = "v-alert";
+          vHead = "Unrecognized service: verify before paying";
+          vText = `Even when the bill and EOB numbers match, do not pay for a service you did not receive. Request the visit notes and ask why ${line.code} was billed.`;
+          limitText = "Billing labels sometimes sound unfamiliar (for example, 'Comprehensive chemistry panel' is a standard blood test). Check the (i) description before calling.";
+          recText = `Call ${line.contactOffice} and ask for an itemized explanation of ${line.code}.`;
         } else {
-          verdictClass = "verdict-uncertain";
-          verdictTitle = "Check Recent Payments or Updated Statements";
-          verdictCopy = "If your paper statement shows a different figure than what is loaded here, check the statement date against the EOB processed date (" + v.processedDate + ").";
-          uncertaintyCopy = "Statements mailed before insurance finishes processing often show higher interim balances.";
-          actionSummary = `Verify your latest balance in the provider portal or call ${line.contactOffice}.`;
+          vCls = "v-warn";
+          vHead = "Check for a newer statement or unposted payment";
+          vText = `If your paper bill shows a different amount, compare its statement date against the EOB processed date (${v.processedDate}).`;
+          limitText = "Statements sent before insurance finishes processing often show interim balances.";
+          recText = `Check your provider portal or call ${line.contactOffice} to confirm the updated balance.`;
         }
       }
 
-      document.getElementById("triageBody").innerHTML = `
-        <!-- Step 1: Transparent Document Evidence -->
-        <div class="triage-section">
-          <h3>1. Document Evidence Compared</h3>
+      document.getElementById("triageContent").innerHTML = `
+        <div class="triage-block">
+          <h3>1. Document evidence</h3>
           <div class="evidence-grid">
-            <div class="evidence-box ${diff > 0 ? 'highlight-red' : ''}">
-              <div class="evidence-label">Provider Bill Requests</div>
-              <div class="evidence-val">${fmt(line.billShare)}</div>
-              <div class="evidence-sub">${line.biller}<br/>Statement: ${v.statementDate}</div>
+            <div class="evidence-card ${diff > 0 ? 'ev-alert' : ''}">
+              <div class="ev-label">Provider bill asks for</div>
+              <div class="ev-val">${fmt(line.billShare)}</div>
+              <div class="ev-sub">${line.biller}<br/>Statement: ${v.statementDate}</div>
             </div>
-            <div class="evidence-box highlight-green">
-              <div class="evidence-label">Insurer EOB Verified Share</div>
-              <div class="evidence-val" style="color:var(--teal);">${fmt(line.eobShare)}</div>
-              <div class="evidence-sub">${v.insurer} (#${v.claimNumber})<br/>Processed: ${v.processedDate}</div>
+            <div class="evidence-card ev-ok">
+              <div class="ev-label">Insurer EOB share</div>
+              <div class="ev-val" style="color:var(--ok);">${fmt(line.eobShare)}</div>
+              <div class="ev-sub">${v.insurer} (${v.claimNumber})<br/>Processed: ${v.processedDate}</div>
             </div>
           </div>
-          ${diff > 0
-            ? `<div style="margin-top:10px; font-size:12.5px; color:var(--red); font-weight:700;">Discrepancy found: Provider bill is ${fmt(diff)} higher than finalized EOB responsibility.</div>`
-            : `<div style="margin-top:10px; font-size:12.5px; color:var(--teal); font-weight:700;">Amounts match: $0.00 difference between Provider Bill and Insurer EOB.</div>`
-          }
+          <p style="margin-top:9px; font-size:12.5px; font-weight:600; color:${diff > 0 ? 'var(--alert)' : 'var(--ok)'};">
+            ${diff > 0
+              ? `Difference: provider bill is ${fmt(diff)} higher than the finalized EOB.`
+              : "Difference: $0.00 (provider bill matches the finalized EOB)."}
+          </p>
         </div>
 
-        <!-- Step 2: Interactive Quick Verification -->
-        <div class="triage-section">
-          <h3>2. Quick Verification Checks</h3>
-          <div class="check-question">
-            <p>${q1Text}</p>
-            <div class="radio-group">
-              <label class="radio-pill ${triageAnswers.q1 === 'yes' ? 'selected' : ''}" onclick="setTriageAnswer('q1','yes')">
-                <input type="radio" name="tq1" ${triageAnswers.q1 === 'yes' ? 'checked' : ''} /> Yes
+        <div class="triage-block">
+          <h3>2. Verification checks</h3>
+          <div class="check-row">
+            <p>${q1}</p>
+            <div class="radio-row">
+              <label class="radio-opt ${triageState.q1 === 'yes' ? 'selected' : ''}">
+                <input type="radio" name="tq1" value="yes" ${triageState.q1 === 'yes' ? 'checked' : ''} onchange="updateTriage('q1','yes')" /> Yes
               </label>
-              <label class="radio-pill ${triageAnswers.q1 === 'no' ? 'selected' : ''}" onclick="setTriageAnswer('q1','no')">
-                <input type="radio" name="tq1" ${triageAnswers.q1 === 'no' ? 'checked' : ''} /> No
-              </label>
-            </div>
-          </div>
-          <div class="check-question">
-            <p>${q2Text}</p>
-            <div class="radio-group">
-              <label class="radio-pill ${triageAnswers.q2 === 'yes' ? 'selected' : ''}" onclick="setTriageAnswer('q2','yes')">
-                <input type="radio" name="tq2" ${triageAnswers.q2 === 'yes' ? 'checked' : ''} /> Yes
-              </label>
-              <label class="radio-pill ${triageAnswers.q2 === 'no' ? 'selected' : ''}" onclick="setTriageAnswer('q2','no')">
-                <input type="radio" name="tq2" ${triageAnswers.q2 === 'no' ? 'checked' : ''} /> No
+              <label class="radio-opt ${triageState.q1 === 'no' ? 'selected' : ''}">
+                <input type="radio" name="tq1" value="no" ${triageState.q1 === 'no' ? 'checked' : ''} onchange="updateTriage('q1','no')" /> No
               </label>
             </div>
           </div>
-        </div>
-
-        <!-- Step 3: Verdict + Explicit Uncertainty Disclosure -->
-        <div class="verdict-card ${verdictClass}">
-          <div class="verdict-title">${verdictTitle}</div>
-          <p class="verdict-copy">${verdictCopy}</p>
-          <div class="uncertainty-note">
-            <strong>What ClearBill can &amp; cannot verify:</strong> ${uncertaintyCopy}
+          <div class="check-row">
+            <p>${q2}</p>
+            <div class="radio-row">
+              <label class="radio-opt ${triageState.q2 === 'yes' ? 'selected' : ''}">
+                <input type="radio" name="tq2" value="yes" ${triageState.q2 === 'yes' ? 'checked' : ''} onchange="updateTriage('q2','yes')" /> Yes
+              </label>
+              <label class="radio-opt ${triageState.q2 === 'no' ? 'selected' : ''}">
+                <input type="radio" name="tq2" value="no" ${triageState.q2 === 'no' ? 'checked' : ''} onchange="updateTriage('q2','no')" /> No
+              </label>
+            </div>
           </div>
         </div>
 
-        <!-- Step 4: Clear Ownership & Next Steps -->
-        <div class="next-steps-box">
-          <div style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:2px;">Recommended Next Step</div>
-          <div style="font-size:13px; color:var(--text); margin-bottom:6px;">${actionSummary}</div>
+        <div class="verdict ${vCls}">
+          <div class="verdict-head">${vHead}</div>
+          <p class="verdict-text">${vText}</p>
+          <div class="limit-note"><strong>What this check covers:</strong> ${limitText}</div>
+        </div>
+
+        <div class="next-box">
+          <div style="font-weight:700; color:var(--ink);">Recommended next step</div>
+          <div style="color:var(--ink-soft); margin-bottom:4px;">${recText}</div>
           <div class="next-row">
-            <span class="next-key">Who to Contact</span>
-            <span class="next-val">${line.contactOffice}</span>
+            <span class="next-k">Contact office</span>
+            <span class="next-v">${line.contactOffice}</span>
           </div>
           ${line.contactNote ? `
             <div class="next-row">
-              <span class="next-key">Avoid Runaround</span>
-              <span class="next-val" style="color:var(--red);">${line.contactNote}</span>
+              <span class="next-k">Note</span>
+              <span class="next-v" style="color:var(--alert);">${line.contactNote}</span>
             </div>
           ` : ""}
           <div class="next-row">
-            <span class="next-key">Billing Phone</span>
-            <span class="next-val">${line.contactPhone}</span>
+            <span class="next-k">Phone</span>
+            <span class="next-v">${line.contactPhone}</span>
           </div>
           <div class="next-row">
-            <span class="next-key">Reference Claim #</span>
-            <span class="next-val">${v.claimNumber} (${line.code})</span>
+            <span class="next-k">Reference</span>
+            <span class="next-v">Claim ${v.claimNumber} (${line.code})</span>
           </div>
           <div class="next-row">
-            <span class="next-key">Appeal / Dispute Window</span>
-            <span class="next-val">${line.appealWindow}</span>
+            <span class="next-k">Appeal window</span>
+            <span class="next-v">${line.appealWindow}</span>
           </div>
           <div class="next-row">
-            <span class="next-key">Payment Deadline Note</span>
-            <span class="next-val" style="font-weight:600;">${diff > 0 ? "Request a billing hold while they re-post the EOB" : "Standard due date: " + v.dueDate}</span>
+            <span class="next-k">Due date note</span>
+            <span class="next-v" style="font-weight:500;">${diff > 0 ? "Ask for a billing hold while the EOB payment posts" : "Standard due date: " + v.dueDate}</span>
           </div>
-          <button class="btn btn-primary" style="margin-top:8px; width:100%;" onclick="copyClaimSummary('${line.id}')">
-            Copy Claim Reference Summary for Your Call
+          <button class="btn btn-primary" style="margin-top:6px; width:100%;" onclick="copySummary('${line.id}')">
+            Copy call summary
           </button>
         </div>
       `;
     }
 
-    function copyClaimSummary(lineId) {
+    function copySummary(lineId) {
       const v = VISITS[currentVisitId];
       const line = v.lines.find((l) => l.id === lineId);
-      const summary = [
-        `ClearBill Call Reference Summary`,
-        `Patient: ${v.patient} | Date of Service: ${v.dateOfService}`,
+      const text = [
+        `ClearBill Call Summary`,
+        `Patient: ${v.patient} | Date of service: ${v.dateOfService}`,
         `Service: ${line.billDesc} (${line.code})`,
-        `Claim #: ${v.claimNumber} (${v.insurer}, Processed ${v.processedDate})`,
-        `Provider Bill Amount: ${fmt(line.billShare)} | EOB Patient Responsibility: ${fmt(line.eobShare)}`,
-        `Contact: ${line.contactOffice} (${line.contactPhone})`,
-        `Note: Please confirm in-network adjustment (${fmt(line.discount)}) and plan payment (${fmt(line.planPaid)}) have posted and issue an updated statement if needed.`
+        `Claim: ${v.claimNumber} (${v.insurer}, processed ${v.processedDate})`,
+        `Provider bill: ${fmt(line.billShare)} | EOB member responsibility: ${fmt(line.eobShare)}`,
+        `Office: ${line.contactOffice} (${line.contactPhone})`,
+        `Request: Please confirm whether the ${fmt(line.discount)} network discount and ${fmt(line.planPaid)} insurance payment have posted and issue an updated statement if needed.`
       ].join("\n");
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(() => showToast("Claim reference summary copied to clipboard"));
+        navigator.clipboard.writeText(text).then(() => showToast("Call summary copied to clipboard."));
       } else {
-        showToast("Summary ready — Claim #" + v.claimNumber + " (" + fmt(line.eobShare) + " verified)");
+        showToast("Reference: Claim " + v.claimNumber + ", EOB share " + fmt(line.eobShare));
       }
     }
 
@@ -2387,10 +2243,9 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2800);
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    // Initial render
     renderAll();
   </script>
 </body>
