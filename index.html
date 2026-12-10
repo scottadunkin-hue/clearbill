@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearBill | Upload Bill and EOB</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-name">ClearBill</span>
+        <span class="brand-tag">Bill &amp; EOB Reconciliation</span>
+      </div>
+      <div class="header-right">
+        <a class="nav-link" href="reconcile.html">Skip to reconciliation view</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container upload-container">
+    <div class="upload-intro">
+      <h1>Upload documents to reconcile</h1>
+      <p>Select a provider statement and matching insurance EOB from your files, confirm your plan details below, and submit to compare charges line by line.</p>
+    </div>
+
+    <section class="card upload-card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">1. Select medical bill and EOB files</div>
+          <div class="card-sub">Switch folders on the left to test either the matched office visit or the outpatient surgery mismatch.</div>
+        </div>
+        <span class="badge badge-info" id="selectedCountBadge">2 files selected</span>
+      </div>
+
+      <div class="explorer-window">
+        <div class="explorer-bar">
+          <div class="explorer-title">File Explorer</div>
+          <div class="explorer-path" id="explorerPath">Documents &gt; Medical Bills &gt; Summit Ridge (Oct 2026)</div>
+        </div>
+
+        <div class="explorer-body">
+          <aside class="explorer-sidebar">
+            <div class="sidebar-label">Folders</div>
+            <button type="button" class="folder-btn active" id="folderVisit1" onclick="chooseFolder('visit1')">
+              Summit Ridge (Oct 2026)
+              <span class="folder-sub">Matched office visit</span>
+            </button>
+            <button type="button" class="folder-btn" id="folderVisit2" onclick="chooseFolder('visit2')">
+              Outpatient Surgery (Aug 2026)
+              <span class="folder-sub">Mismatch and split charge</span>
+            </button>
+            <div class="folder-static">Tax Documents 2026</div>
+            <div class="folder-static">Insurance Cards</div>
+          </aside>
+
+          <div class="explorer-files">
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th style="width: 34px;"></th>
+                  <th>Name</th>
+                  <th>Document Type</th>
+                  <th>Date Modified</th>
+                  <th class="num">Size</th>
+                </tr>
+              </thead>
+              <tbody id="fileRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="explorer-foot">
+          <span id="explorerFootText">Selected: SummitRidge_Statement_10202026.pdf, Northstar_EOB_NS-CL-583104.pdf</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card upload-card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">2. Insurance benefits and visit details</div>
+          <div class="card-sub">Pre-filled from the sample plan profile so ClearBill can verify deductible and coinsurance math.</div>
+        </div>
+        <span class="badge badge-neutral">Pre-populated sample</span>
+      </div>
+
+      <div class="plan-grid">
+        <div class="field-group">
+          <label for="planInsurer">Insurance Carrier</label>
+          <select id="planInsurer" disabled>
+            <option selected>Northstar Health Plan</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planType">Benefits Plan</label>
+          <select id="planType" disabled>
+            <option id="optPlanType" selected>Gold PPO (20% coinsurance)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planNetwork">Provider Network Status</label>
+          <select id="planNetwork" disabled>
+            <option id="optPlanNetwork" selected>In-Network (Summit Ridge Family Practice)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planDeductible">Remaining Annual Deductible</label>
+          <select id="planDeductible" disabled>
+            <option id="optPlanDeductible" selected>$100 remaining ($1,400 of $1,500 met)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planCoinsurance">Coinsurance Rate (After Deductible)</label>
+          <select id="planCoinsurance" disabled>
+            <option id="optPlanCoinsurance" selected>20% patient / 80% plan</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planOop">Out-of-Pocket Maximum</label>
+          <select id="planOop" disabled>
+            <option id="optPlanOop" selected>$4,500 annual ($1,400 met YTD)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planVisitType">Visit / Care Type</label>
+          <select id="planVisitType" disabled>
+            <option id="optPlanVisitType" selected>Routine Office Visit (Outpatient)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="planDeposit">Pre-Visit Deposit Paid</label>
+          <select id="planDeposit" disabled>
+            <option id="optPlanDeposit" selected>$0.00 logged</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <div class="submit-note" id="submitNote">Ready to compare 2 selected PDFs against Gold PPO plan rules.</div>
+        <button type="button" class="btn btn-primary btn-lg" onclick="submitFiles()">Submit Selected Files</button>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      ClearBill prototype for CS 6750 evaluation (Team: The Mehr the Merrier). Sample patient, provider, and claim figures are fictional.
+    </footer>
+  </main>
+
+  <script>
+    const FOLDERS = {
+      visit1: {
+        path: "Documents > Medical Bills > Summit Ridge (Oct 2026)",
+        planType: "Gold PPO (20% coinsurance)",
+        network: "In-Network (Summit Ridge Family Practice)",
+        deductible: "$100 remaining ($1,400 of $1,500 met)",
+        coinsurance: "20% patient / 80% plan",
+        oop: "$4,500 annual ($1,400 met YTD)",
+        visitType: "Routine Office Visit (Outpatient)",
+        deposit: "$0.00 logged",
+        files: [
+          { name: "SummitRidge_Statement_10202026.pdf", type: "Provider Bill", date: "10/20/2026", size: "214 KB", selected: true },
+          { name: "Northstar_EOB_NS-CL-583104.pdf", type: "Insurance EOB", date: "10/16/2026", size: "318 KB", selected: true },
+          { name: "Visit_Summary_10022026.pdf", type: "After-Visit Notes", date: "10/02/2026", size: "142 KB", selected: false },
+          { name: "Pharmacy_Receipt_09122026.pdf", type: "Other Receipt", date: "09/12/2026", size: "88 KB", selected: false }
+        ]
+      },
+      visit2: {
+        path: "Documents > Medical Bills > Outpatient Surgery (Aug 2026)",
+        planType: "Bronze Plan (40% coinsurance)",
+        network: "In-Network (Midtown General & Anesthesia Assoc.)",
+        deductible: "$100 remaining ($2,900 of $3,000 met)",
+        coinsurance: "40% patient / 60% plan",
+        oop: "$6,500 annual ($2,900 met YTD)",
+        visitType: "Outpatient Knee Surgery (Multi-Provider)",
+        deposit: "$0.00 logged",
+        files: [
+          { name: "MidtownGeneral_Hospital_Bill_09052026.pdf", type: "Hospital Bill", date: "09/05/2026", size: "412 KB", selected: true },
+          { name: "MidtownAnesthesia_Statement_09052026.pdf", type: "Physician Group Bill", date: "09/05/2026", size: "186 KB", selected: true },
+          { name: "Northstar_EOB_NS-CL-482109.pdf", type: "Insurance EOB", date: "08/29/2026", size: "390 KB", selected: true },
+          { name: "Discharge_Paperwork_08142026.pdf", type: "Discharge Summary", date: "08/14/2026", size: "524 KB", selected: false }
+        ]
+      }
+    };
+
+    let activeFolder = "visit1";
+
+    function chooseFolder(folderId) {
+      activeFolder = folderId;
+      document.getElementById("folderVisit1").classList.toggle("active", folderId === "visit1");
+      document.getElementById("folderVisit2").classList.toggle("active", folderId === "visit2");
+      drawUploadScreen();
+    }
+
+    function drawUploadScreen() {
+      const f = FOLDERS[activeFolder];
+      document.getElementById("explorerPath").textContent = f.path;
+      document.getElementById("optPlanType").textContent = f.planType;
+      document.getElementById("optPlanNetwork").textContent = f.network;
+      document.getElementById("optPlanDeductible").textContent = f.deductible;
+      document.getElementById("optPlanCoinsurance").textContent = f.coinsurance;
+      document.getElementById("optPlanOop").textContent = f.oop;
+      document.getElementById("optPlanVisitType").textContent = f.visitType;
+      document.getElementById("optPlanDeposit").textContent = f.deposit;
+
+      const selectedFiles = f.files.filter((item) => item.selected);
+      document.getElementById("selectedCountBadge").textContent = selectedFiles.length + " files selected";
+      document.getElementById("explorerFootText").textContent = "Selected: " + selectedFiles.map((item) => item.name).join(", ");
+      document.getElementById("submitNote").textContent = "Ready to compare " + selectedFiles.length + " selected PDFs against " + f.planType + " rules.";
+
+      let rowsHtml = "";
+      for (const item of f.files) {
+        rowsHtml += `
+          <tr class="${item.selected ? 'file-selected' : 'file-unselected'}">
+            <td><input type="checkbox" ${item.selected ? 'checked' : ''} disabled /></td>
+            <td>
+              <span class="file-tag">PDF</span>
+              <span class="file-name">${item.name}</span>
+            </td>
+            <td>${item.type}</td>
+            <td>${item.date}</td>
+            <td class="num">${item.size}</td>
+          </tr>
+        `;
+      }
+      document.getElementById("fileRows").innerHTML = rowsHtml;
+    }
+
+    function submitFiles() {
+      window.location.href = "reconcile.html?visit=" + activeFolder;
+    }
+
+    drawUploadScreen();
+  </script>
+</body>
+</html>

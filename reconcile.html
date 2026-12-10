@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearBill | Bill and EOB Reconciliation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a class="brand-name brand-link" href="index.html">ClearBill</a>
+        <span class="brand-tag">Bill &amp; EOB Reconciliation</span>
+      </div>
+
+      <div class="header-controls">
+        <a class="nav-link" href="index.html">&larr; Upload files</a>
+        <nav class="visit-tabs">
+          <button class="visit-tab active" id="tabVisit1" onclick="loadVisit('visit1')">
+            Visit 1: Summit Ridge (Matched)
+          </button>
+          <button class="visit-tab" id="tabVisit2" onclick="loadVisit('visit2')">
+            Visit 2: Outpatient Surgery (Mismatch &amp; Split)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card visit-header" id="visitHeader"></section>
+    <div id="alertBanner"></div>
+
+    <section class="cost-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">
+              How your balance was calculated
+              <button class="info-btn" onclick="showTerm(event, 'waterfall')" title="Explain cost chart">i</button>
+            </div>
+            <div class="card-sub" id="waterfallSub"></div>
+          </div>
+          <span class="badge badge-neutral" id="claimBadge"></span>
+        </div>
+        <div class="wf-chart" id="waterfallBars"></div>
+        <div class="equation-bar" id="equationBar"></div>
+      </div>
+
+      <div class="card share-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="shareTitle"></div>
+            <div class="card-sub">Select Deductible or Coinsurance to highlight those lines on the EOB below.</div>
+          </div>
+        </div>
+        <div id="shareBody"></div>
+      </div>
+    </section>
+
+    <div class="section-bar">
+      <div>
+        <h2>Provider Bill vs. Insurance EOB</h2>
+        <div class="card-sub">Click any service row to highlight its match across both documents, or click (i) for a plain-language definition.</div>
+      </div>
+      <label class="sort-toggle">
+        <input type="checkbox" id="sortToggle" onchange="drawTables()" />
+        Match EOB row order to bill
+      </label>
+    </div>
+
+    <section class="compare-grid">
+      <div class="doc-box">
+        <div class="doc-head bill-head">
+          <div>
+            <div class="doc-name" id="billTitle"></div>
+            <div class="doc-meta" id="billMeta"></div>
+          </div>
+          <span class="badge badge-neutral" id="billDue"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th class="num">Billed <button class="info-btn" onclick="showTerm(event, 'billed')" title="Explain billed amount">i</button></th>
+                <th class="num" id="billStatusCol">Status</th>
+              </tr>
+            </thead>
+            <tbody id="billRows"></tbody>
+          </table>
+        </div>
+        <div class="doc-foot" id="billFoot"></div>
+      </div>
+
+      <div class="doc-box">
+        <div class="doc-head eob-head">
+          <div>
+            <div class="doc-name" id="eobTitle"></div>
+            <div class="doc-meta" id="eobMeta"></div>
+          </div>
+          <span class="not-bill-stamp">This is not a bill</span>
+        </div>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>EOB Service &amp; Code</th>
+                <th class="num">Submitted</th>
+                <th class="num">Allowed <button class="info-btn" onclick="showTerm(event, 'allowed')" title="Explain plan allowed">i</button></th>
+                <th class="num">Plan Paid <button class="info-btn" onclick="showTerm(event, 'planPaid')" title="Explain plan paid">i</button></th>
+                <th class="num">Deductible <button class="info-btn" onclick="showTerm(event, 'deductible')" title="Explain deductible">i</button></th>
+                <th class="num">Coins. <button class="info-btn" onclick="showTerm(event, 'coinsurance')" title="Explain coinsurance">i</button></th>
+                <th class="num">Your Share <button class="info-btn" onclick="showTerm(event, 'memberResp')" title="Explain member responsibility">i</button></th>
+              </tr>
+            </thead>
+            <tbody id="eobRows"></tbody>
+          </table>
+        </div>
+        <div class="doc-foot" id="eobFoot"></div>
+      </div>
+    </section>
+
+    <section class="card details-card" id="serviceDetails"></section>
+
+    <footer class="page-foot">
+      ClearBill prototype for CS 6750 evaluation (Team: The Mehr the Merrier). Sample patient, provider, and claim figures are fictional.
+    </footer>
+  </main>
+
+  <div class="popover" id="termPopover">
+    <div class="popover-head">
+      <div class="popover-title" id="popTitle"></div>
+      <button class="popover-close" onclick="closePopover()">&times;</button>
+    </div>
+    <div class="popover-text" id="popText"></div>
+    <div class="popover-context" id="popContext"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="triageBackdrop" onclick="handleBackdrop(event)">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h2>Check Charge &amp; Next Steps</h2>
+          <p id="drawerSub"></p>
+        </div>
+        <button class="drawer-close" onclick="closeTriage()">&times;</button>
+      </div>
+      <div class="drawer-body" id="triageContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
